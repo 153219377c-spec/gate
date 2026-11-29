@@ -14,7 +14,6 @@ import os
 import sys
 from urllib.parse import parse_qs, unquote, urlsplit
 
-
 # 高环境服务域名（DOMAIN-SUFFIX），命中走 🏠 高环境组
 HIGH_ENV_DOMAINS = [
     "openai.com", "chatgpt.com", "oaiusercontent.com", "auth0.openai.com",
