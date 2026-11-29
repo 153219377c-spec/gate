@@ -1,0 +1,27 @@
+name: diag-tmp
+on:
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: DNS & endpoints
+        run: |
+          set +e
+          echo "===== DIG NS ====="
+          dig +short NS xiaocheng139.ipv64.net
+          echo "===== DIG A/AAAA ====="
+          for h in check.xiaocheng139.ipv64.net edge.xiaocheng139.ipv64.net checksocks5.edge153219377c.workers.dev edgetunnel.edge153219377c.workers.dev; do
+            echo "--- $h"; dig +short A $h; dig +short AAAA $h
+          done
+          echo "===== HTTP PROBE ====="
+          probe() {
+            local url="$1"
+            echo "##### $url"
+            curl -sk -m 20 -o /tmp/body -w "http=%{http_code} ip=%{remote_ip} tls=%{time_appconnect} total=%{time_total}\n" "$url"
+            echo "body head:"; head -c 300 /tmp/body; echo; echo
+          }
+          probe "https://check.xiaocheng139.ipv64.net/check?sstp=vpn:vpn@www.iplocate.io:443"
+          probe "https://edge.xiaocheng139.ipv64.net/sub?token=0aa6561148093ccfe69a21ddd2a3822e"
+          probe "https://checksocks5.edge153219377c.workers.dev/check?sstp=vpn:vpn@www.iplocate.io:443"
+          probe "https://edgetunnel.edge153219377c.workers.dev/"
