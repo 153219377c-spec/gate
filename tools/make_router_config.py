@@ -12,7 +12,7 @@ import base64
 import json
 import os
 import sys
-from urllib.parse import urlsplit, parse_qs, unquote
+from urllib.parse import parse_qs, unquote, urlsplit
 
 
 # 高环境服务域名（DOMAIN-SUFFIX），命中走 🏠 高环境组
