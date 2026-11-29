@@ -215,6 +215,9 @@ def main() -> int:
 
     lines.append("")
     lines.append("rules:")
+    # 国内站点/IP 直连，不进代理
+    lines.append("  - GEOSITE,cn,DIRECT")
+    lines.append("  - GEOIP,CN,DIRECT")
     fallback = "🌐 普通测速" if general_names else ("🏠 高环境" if high_names else "DIRECT")
     if high_names:
         for d in HIGH_ENV_DOMAINS:
