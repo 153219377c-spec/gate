@@ -99,6 +99,13 @@ jobs:
             python tools/make_router_config.py /tmp/sub.b64 public/router.yaml || true
           ls -l public/router.yaml 2>/dev/null || echo "router.yaml 未生成"
 
+      # 生成 N1/OpenClash 专用完整配置（不含 secret/认证，由盒子面板注入），
+      # 既部署到 Pages 作主源，也提交回仓库供 jsDelivr 作兜底源。
+      - name: Generate N1 config
+        run: |
+          python tools/make_n1_config.py public/router.n1.yaml
+          ls -l public/router.n1.yaml
+
       - name: Ensure GitHub Pages is enabled
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -158,8 +165,9 @@ jobs:
           git config user.email "gate-bot@users.noreply.github.com"
           mkdir -p snapshots
           cp public/nodes.txt snapshots/nodes.txt
-          git add snapshots/nodes.txt
-          git commit -m "chore: daily nodes snapshot $(date -u +%Y-%m-%d)" || echo "nothing to commit"
+          # N1 适配版配置提交回仓库，供 jsDelivr 兜底源读取
+          git add snapshots/nodes.txt public/router.n1.yaml
+          git commit -m "chore: daily nodes snapshot + n1 config $(date -u +%Y-%m-%d)" || echo "nothing to commit"
           git push || echo "push skipped"
 
       - name: Show site URL
