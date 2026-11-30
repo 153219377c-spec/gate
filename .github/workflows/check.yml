@@ -23,6 +23,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 
 concurrency:
   group: gate-check
@@ -121,6 +122,36 @@ jobs:
           python tools/make_n1_config.py public/router.n1.yaml
           ls -l public/router.n1.yaml
 
+      # 监控备用池：连续 N 天为空就提醒（默认 GitHub Issue，可另配 Bark/PushPlus/TG/SMTP）
+      - name: Pool watch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python tools/pool_watch.py
+
+      - name: Commit daily nodes snapshot
+        continue-on-error: true
+        run: |
+          git config user.name "gate-bot"
+          git config user.email "gate-bot@users.noreply.github.com"
+          mkdir -p snapshots
+          cp public/nodes.txt snapshots/nodes.txt
+          # N1 适配版配置提交回仓库，供 jsDelivr 兜底源读取（public/ 被 gitignore，需 -f 强制纳入）
+          git add snapshots/nodes.txt
+          git add -f public/router.n1.yaml
+          git add -f tools/us_pool.json
+          git add -f tools/pool_state.json
+          git commit -m "chore: daily nodes snapshot + n1 config $(date -u +%Y-%m-%d)" || echo "nothing to commit"
+          git push || echo "push skipped"
+
       - name: Ensure GitHub Pages is enabled
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -172,20 +203,6 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
-      - name: Commit daily nodes snapshot
-        continue-on-error: true
-        run: |
-          git config user.name "gate-bot"
-          git config user.email "gate-bot@users.noreply.github.com"
-          mkdir -p snapshots
-          cp public/nodes.txt snapshots/nodes.txt
-          # N1 适配版配置提交回仓库，供 jsDelivr 兜底源读取（public/ 被 gitignore，需 -f 强制纳入）
-          git add snapshots/nodes.txt
-          git add -f public/router.n1.yaml
-          git add -f tools/us_pool.json
-          git commit -m "chore: daily nodes snapshot + n1 config $(date -u +%Y-%m-%d)" || echo "nothing to commit"
-          git push || echo "push skipped"
 
       - name: Show site URL
         run: |
