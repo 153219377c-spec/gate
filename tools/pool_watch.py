@@ -69,6 +69,17 @@ def http_get(url, headers=None):
         return r.getcode(), r.read()
 
 
+def http_post_json(url, payload, headers=None):
+    """POST JSON 并返回 (HTTP 状态码, 响应体)。"""
+    data = json.dumps(payload).encode()
+    h = {"Content-Type": "application/json", "User-Agent": "pool-watch/1.0"}
+    if headers:
+        h.update(headers)
+    req = urllib.request.Request(url, data=data, method="POST", headers=h)
+    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+        return r.getcode(), r.read()
+
+
 def pool_countries():
     out, seen = [], set()
     if not os.path.exists(NODES_TXT):
@@ -112,9 +123,16 @@ def notify_bark(title, body):
         return False
     try:
         url = "%s/%s/%s?group=n1" % (base, urllib.parse.quote(title), urllib.parse.quote(body))
-        http_get(url)
-        print("notify: Bark 已推送")
-        return True
+        code, raw = http_get(url)
+        try:
+            j = json.loads(raw.decode() or "{}")
+        except Exception:
+            j = {}
+        if code == 200 and str(j.get("code", 200)) in ("200", "None"):
+            print("notify: Bark 已推送")
+            return True
+        print("notify: Bark 返回错误", code, j.get("code"), j.get("message"))
+        return False
     except Exception as e:
         print("notify: Bark 失败", type(e).__name__, e)
         return False
@@ -125,10 +143,18 @@ def notify_pushplus(title, body):
     if not token:
         return False
     try:
-        http_post("https://www.pushplus.plus/send",
-                  {"token": token, "title": title, "content": body, "template": "txt"})
-        print("notify: PushPlus 已推送")
-        return True
+        code, raw = http_post_json("https://www.pushplus.plus/send",
+                                   {"token": token, "title": title,
+                                    "content": body, "template": "txt"})
+        try:
+            j = json.loads(raw.decode() or "{}")
+        except Exception:
+            j = {}
+        if code == 200 and str(j.get("code", 200)) == "200":
+            print("notify: PushPlus 已推送")
+            return True
+        print("notify: PushPlus 返回错误", code, j.get("code"), j.get("msg"))
+        return False
     except Exception as e:
         print("notify: PushPlus 失败", type(e).__name__, e)
         return False
