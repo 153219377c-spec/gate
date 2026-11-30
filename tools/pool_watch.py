@@ -11,7 +11,9 @@
 - Telegram:        TG_BOT_TOKEN=xxx  TG_CHAT_ID=xxx
 - 邮件(SMTP):      SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / MAIL_TO [/ MAIL_FROM]
 
-用法: python tools/pool_watch.py
+用法:
+  python tools/pool_watch.py          # 正常巡检（每天由 workflow 调用）
+  python tools/pool_watch.py --test   # 只发一条测试消息，不改状态文件
 """
 import base64
 import datetime
@@ -19,6 +21,7 @@ import json
 import os
 import smtplib
 import ssl
+import sys
 import urllib.parse
 import urllib.request
 
@@ -176,6 +179,59 @@ def notify_smtp(title, body):
         return False
 
 
+CHANNELS = {
+    "issue": notify_issue,
+    "bark": notify_bark,
+    "pushplus": notify_pushplus,
+    "telegram": notify_telegram,
+    "smtp": notify_smtp,
+}
+
+
+def notify_all(title, body, channels=None):
+    """依次尝试各渠道，返回 {渠道: 是否成功}。channels 为空表示全部。"""
+    names = list(CHANNELS) if not channels else [c for c in channels if c in CHANNELS]
+    results = {}
+    for name in names:
+        try:
+            results[name] = bool(CHANNELS[name](title, body))
+        except Exception as e:
+            print("notify: %s 异常" % name, type(e).__name__, e)
+            results[name] = False
+    return results
+
+
+def test_mode() -> int:
+    """只发测试消息，不读写 pool_state.json。渠道用 POOL_TEST_CHANNEL 指定。"""
+    sel = (os.environ.get("POOL_TEST_CHANNEL") or "pushplus").strip().lower()
+    if sel in ("", "auto"):
+        sel = "all"
+    channels = list(CHANNELS) if sel == "all" else [x.strip() for x in sel.split(",") if x.strip()]
+    unknown = [c for c in channels if c not in CHANNELS]
+    if unknown:
+        print("::error::未知渠道 %s，可选：%s 或 all" % (",".join(unknown), ",".join(CHANNELS)))
+        return 2
+
+    title = "N1 备用池 · 测试推送"
+    body = (
+        "这是一条来自 GitHub Actions 的测试消息。\n\n"
+        "收到就说明该提醒渠道已接通；以后备用池连续 2 天挑不出节点，会用同样的方式提醒你。\n"
+        "时间(UTC)：%s\n"
+        "仓库：%s"
+    ) % (datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"),
+         os.environ.get("GITHUB_REPOSITORY", "local"))
+
+    results = notify_all(title, body, channels)
+    for name, ok in results.items():
+        print("test: %-8s %s" % (name, "OK" if ok else "FAILED"))
+    ok_names = [k for k, v in results.items() if v]
+    if ok_names:
+        print("test: %d/%d 渠道成功：%s" % (len(ok_names), len(results), ",".join(ok_names)))
+        return 0
+    print("::error::所有测试渠道都失败，请检查对应的 Secret 是否配置正确")
+    return 1
+
+
 def days_between(a, b):
     if not a:
         return 9999
@@ -221,15 +277,10 @@ def main() -> int:
             "3) 需要时手动在 tools/static_nodes.json 的 high 里补一个固定节点\n"
             "4) 检查 Worker 的节点同步是否成功（edgetunnel upload -> 200）\n"
         ) % (streak, ALERT_DAYS, regions, today)
-        results = [
-            notify_issue(title, body),
-            notify_bark(title, body),
-            notify_pushplus(title, body),
-            notify_telegram(title, body),
-            notify_smtp(title, body),
-        ]
-        if any(results):
-            print("notified via %d channel(s)" % sum(1 for r in results if r))
+        results = notify_all(title, body)
+        ok_names = [k for k, v in results.items() if v]
+        if ok_names:
+            print("notified via %d channel(s): %s" % (len(ok_names), ",".join(ok_names)))
         else:
             print("::warning::备用池连续为空，但没有任何提醒渠道可用（配置 BARK_URL / PUSHPLUS_TOKEN / TG_* / SMTP_*）")
         state["last_alert_date"] = today
@@ -239,4 +290,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if "--test" in sys.argv[1:]:
+        raise SystemExit(test_mode())
     raise SystemExit(main())
