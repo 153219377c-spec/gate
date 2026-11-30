@@ -3,9 +3,9 @@
 # 流程：诊断现状 -> 三源拉取更新脚本 -> 挂 05:00 cron -> 备份 UCI -> 切 fake-ip -> 演练更新 -> 失败自动回滚。
 # 任一步失败都尽量不断网：配置回滚由 n1_auto_update.sh 负责，UCI 回滚由本脚本负责。
 
-AUTO_PRIMARY="https://153219377c-spec.github.io/gate/n1_auto_update.sh"
+AUTO_PRIMARY="https://raw.githubusercontent.com/153219377c-spec/gate/main/public/n1_auto_update.sh"
 AUTO_FALLBACK="https://cdn.jsdelivr.net/gh/153219377c-spec/gate@main/public/n1_auto_update.sh"
-AUTO_THIRD="https://raw.githubusercontent.com/153219377c-spec/gate/main/public/n1_auto_update.sh"
+AUTO_THIRD="https://153219377c-spec.github.io/gate/n1_auto_update.sh"
 
 DST="/etc/openclash/n1_auto_update.sh"
 LOG="/etc/openclash/n1_update.log"
