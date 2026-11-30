@@ -7,7 +7,8 @@
 提醒渠道（配置了哪个就走哪个，可多选）：
 - GitHub Issue（默认，零配置；需要 workflow 的 issues: write 权限）
 - Bark:            BARK_URL=https://api.day.app/<key>
-- PushPlus(微信):  PUSHPLUS_TOKEN=xxx
+- Server酱(微信):  SERVERCHAN_KEY=SCTxxxx（不需要实名，免费每天5条）
+- PushPlus(微信):  PUSHPLUS_TOKEN=xxx（注意：未实名账号发不出去，返回 905）
 - Telegram:        TG_BOT_TOKEN=xxx  TG_CHAT_ID=xxx
 - 邮件(SMTP):      SMTP_HOST / SMTP_PORT / SMTP_USER / SMTP_PASS / MAIL_TO [/ MAIL_FROM]
 
@@ -160,6 +161,32 @@ def notify_pushplus(title, body):
         return False
 
 
+def notify_serverchan(title, body):
+    key = os.environ.get("SERVERCHAN_KEY") or os.environ.get("SCT_KEY")
+    if not key:
+        return False
+    try:
+        data = urllib.parse.urlencode({"title": title, "desp": body}).encode()
+        req = urllib.request.Request(
+            "https://sctapi.ftqq.com/%s.send" % key, data=data, method="POST",
+            headers={"Content-Type": "application/x-www-form-urlencoded",
+                     "User-Agent": "pool-watch/1.0"})
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
+            code, raw = r.getcode(), r.read()
+        try:
+            j = json.loads(raw.decode() or "{}")
+        except Exception:
+            j = {}
+        if code == 200 and str(j.get("code")) == "0":
+            print("notify: Server酱 已推送")
+            return True
+        print("notify: Server酱 返回错误", code, j.get("code"), j.get("message"))
+        return False
+    except Exception as e:
+        print("notify: Server酱 失败", type(e).__name__, e)
+        return False
+
+
 def notify_telegram(title, body):
     token = os.environ.get("TG_BOT_TOKEN")
     chat = os.environ.get("TG_CHAT_ID")
@@ -208,6 +235,7 @@ def notify_smtp(title, body):
 CHANNELS = {
     "issue": notify_issue,
     "bark": notify_bark,
+    "serverchan": notify_serverchan,
     "pushplus": notify_pushplus,
     "telegram": notify_telegram,
     "smtp": notify_smtp,
@@ -229,7 +257,7 @@ def notify_all(title, body, channels=None):
 
 def test_mode() -> int:
     """只发测试消息，不读写 pool_state.json。渠道用 POOL_TEST_CHANNEL 指定。"""
-    sel = (os.environ.get("POOL_TEST_CHANNEL") or "pushplus").strip().lower()
+    sel = (os.environ.get("POOL_TEST_CHANNEL") or "serverchan").strip().lower()
     if sel in ("", "auto"):
         sel = "all"
     channels = list(CHANNELS) if sel == "all" else [x.strip() for x in sel.split(",") if x.strip()]
@@ -308,7 +336,7 @@ def main() -> int:
         if ok_names:
             print("notified via %d channel(s): %s" % (len(ok_names), ",".join(ok_names)))
         else:
-            print("::warning::备用池连续为空，但没有任何提醒渠道可用（配置 BARK_URL / PUSHPLUS_TOKEN / TG_* / SMTP_*）")
+            print("::warning::备用池连续为空，但没有任何提醒渠道可用（配置 SERVERCHAN_KEY / BARK_URL / PUSHPLUS_TOKEN / TG_* / SMTP_*）")
         state["last_alert_date"] = today
 
     save_json(STATE_FILE, state)
