@@ -29,6 +29,21 @@ dns:
   fallback:
     - 1.1.1.1
     - 8.8.8.8
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - 'Mijia Cloud'
+    - '+.push.apple.com'
 proxies:
   - name: 美国-固定SS-01
     type: ss
@@ -196,9 +211,21 @@ proxy-groups:
       - 🌐 普通测速
       - DIRECT
   - name: 🏠 高环境
-    type: select
+    type: fallback
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 300
     proxies:
       - 美国-固定SS-01
+      - 普通-美国-01
+      - 普通-日本-01
+      - 普通-新加坡-01
+      - 普通-韩国-01
+      - 普通-德国-01
+      - 普通-加拿大-01
+      - 普通-新加坡-02
+      - 普通-韩国-02
+      - 普通-韩国-03
+      - 普通-新加坡-03
   - name: 🌐 普通测速
     type: url-test
     url: 'https://cp.cloudflare.com/generate_204'
