@@ -82,8 +82,12 @@ say "  备份: $UCI_BAK（原 operation_mode=$OLD_OP en_mode=$OLD_EN）"
 say "[4/5] 切换到 Fake-IP(增强) 模式..."
 uci set openclash.config.operation_mode='fake-ip'
 uci set openclash.config.en_mode='fake-ip'
+uci set openclash.config.enable_meta_sniffer='1'
+uci set openclash.config.enable_meta_sniffer_pure_ip='1'
+uci set openclash.config.enable_meta_sniffer_custom='1'
 uci commit openclash
 say "  已写入 operation_mode=fake-ip en_mode=fake-ip"
+say "  已开启 TLS/HTTP/QUIC 嗅探（兜底：设备误用主路由 DNS 时仍能按域名分流）"
 
 # ---------- 5) 演练更新：拉新配置 -> 重启 -> 健康检查 -> 失败回滚 ----------
 say "[5/5] 立即演练一次更新（健康检查失败会自动回滚配置，不断网）..."
