@@ -16,7 +16,9 @@ CTRL="127.0.0.1:9090"
 MIXED_PORT="7893"
 MAX_BACKUPS=10
 DOWNLOAD_TIMEOUT=30
-HEALTH_WAIT=20
+CORE_WAIT=30
+CONTROLLER_WAIT=60
+OUTPUT_RETRY=2
 
 SECRET=$(uci -q get openclash.config.dashboard_password)
 AUTH_USER=$(uci -q get openclash.@authentication[0].username)
@@ -107,32 +109,54 @@ backup() {
     ls -1t "$BACKUP_DIR"/router.run.* 2>/dev/null | tail -n +$((MAX_BACKUPS+1)) | xargs rm -f 2>/dev/null
 }
 
-# 4) 健康检查：进程 + 控制器 + 代理出口（普通组 gstatic / 高环境 cloudflare 任一通即可）
-health_check() {
+# 4) 健康检查：进程 -> 控制器(轮询等待就绪) -> 代理出口(重试, 任一通即可)
+core_wait() {
     i=0
-    while [ $i -lt "$HEALTH_WAIT" ]; do
-        core_alive && break
+    while [ "$i" -lt "$CORE_WAIT" ]; do
+        core_alive && return 0
         sleep 1; i=$((i+1))
     done
-    core_alive || { log "健康检查失败: 内核进程未起来"; return 1; }
+    return 1
+}
 
-    ctrl_code=$(curl -m 5 -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $SECRET" "http://$CTRL/configs")
-    log "控制器 HTTP: $ctrl_code"
-    [ "$ctrl_code" = "200" ] || { log "健康检查失败: 控制器不可达"; return 1; }
-
-    proxy_url="http://127.0.0.1:$MIXED_PORT"
-    if [ -n "$AUTH_USER" ] && [ -n "$AUTH_PASS" ]; then
-        proxy_url="http://$AUTH_USER:$AUTH_PASS@127.0.0.1:$MIXED_PORT"
-    fi
-    out_code=""
-    for tgt in "https://www.gstatic.com/generate_204" "https://cp.cloudflare.com/generate_204"; do
-        code=$(curl -m 10 -s -o /dev/null -w '%{http_code}' -x "$proxy_url" "$tgt")
-        log "代理出口 $tgt -> $code"
-        case "$code" in
-            200|204) out_code="$code" ;;
-        esac
+controller_wait() {
+    i=0
+    while [ "$i" -lt "$CONTROLLER_WAIT" ]; do
+        ctrl_code=$(curl -m 5 -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $SECRET" "http://$CTRL/configs")
+        if [ "$ctrl_code" = "200" ]; then
+            log "控制器 HTTP 200（等待约 ${i}s 就绪）"
+            return 0
+        fi
+        sleep 3; i=$((i+3))
     done
-    [ -n "$out_code" ] || { log "健康检查失败: 代理出口不通"; return 1; }
+    log "控制器最终 HTTP: $ctrl_code"
+    return 1
+}
+
+proxy_url="http://127.0.0.1:$MIXED_PORT"
+if [ -n "$AUTH_USER" ] && [ -n "$AUTH_PASS" ]; then
+    proxy_url="http://$AUTH_USER:$AUTH_PASS@127.0.0.1:$MIXED_PORT"
+fi
+
+output_probe() {
+    round=1
+    while [ "$round" -le "$OUTPUT_RETRY" ]; do
+        for tgt in "https://www.gstatic.com/generate_204" "https://cp.cloudflare.com/generate_204"; do
+            code=$(curl -m 10 -s -o /dev/null -w '%{http_code}' -x "$proxy_url" "$tgt")
+            log "代理出口(第${round}轮) $tgt -> $code"
+            case "$code" in
+                200|204) return 0 ;;
+            esac
+        done
+        sleep 3; round=$((round+1))
+    done
+    return 1
+}
+
+health_check() {
+    core_wait || { log "健康检查失败: 内核进程未起来"; return 1; }
+    controller_wait || { log "健康检查失败: 控制器不可达"; return 1; }
+    output_probe || { log "健康检查失败: 代理出口不通"; return 1; }
     return 0
 }
 
