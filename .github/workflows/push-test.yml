@@ -1,0 +1,42 @@
+name: Push Test
+
+# 手动点一下就能验证提醒渠道（默认 PushPlus 微信）通不通，不跑节点检测、不改状态文件。
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: '测试渠道：pushplus / bark / telegram / smtp / issue / all，可用逗号组合'
+        required: false
+        default: 'pushplus'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Send test alert
+        env:
+          POOL_TEST_CHANNEL: ${{ github.event.inputs.channel || 'pushplus' }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BARK_URL: ${{ secrets.BARK_URL }}
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: python tools/pool_watch.py --test
