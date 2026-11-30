@@ -105,11 +105,16 @@ jobs:
       - name: Pick NA backup nodes
         run: |
           if [ -s /tmp/sub.b64 ]; then
-            python tools/pick_us_nodes.py /tmp/sub.b64 tools/us_pool.json || echo '[]' > tools/us_pool.json
+            if python tools/pick_us_nodes.py /tmp/sub.b64 /tmp/us_pool.new; then
+              mv /tmp/us_pool.new tools/us_pool.json
+            else
+              echo "::warning::备用池挑选失败，保留上一次结果"
+            fi
           else
-            echo '[]' > tools/us_pool.json
-            echo "missing sub file, empty pool"
+            echo "::warning::缺少订阅文件，备用池保持不变"
           fi
+          [ -f tools/us_pool.json ] || echo '[]' > tools/us_pool.json
+          cat tools/us_pool.json
 
       - name: Generate N1 config
         run: |
