@@ -1,13 +1,13 @@
 name: Push Test
 
-# 手动点一下就能验证提醒渠道（默认 PushPlus 微信）通不通，不跑节点检测、不改状态文件。
+# 手动点一下就能验证提醒渠道（默认 Server酱 微信）通不通，不跑节点检测、不改状态文件。
 on:
   workflow_dispatch:
     inputs:
       channel:
-        description: '测试渠道：pushplus / bark / telegram / smtp / issue / all，可用逗号组合'
+        description: '测试渠道：serverchan / pushplus / bark / telegram / smtp / issue / all，可用逗号组合'
         required: false
-        default: 'pushplus'
+        default: 'serverchan'
 
 permissions:
   contents: read
@@ -28,9 +28,10 @@ jobs:
 
       - name: Send test alert
         env:
-          POOL_TEST_CHANNEL: ${{ github.event.inputs.channel || 'pushplus' }}
+          POOL_TEST_CHANNEL: ${{ github.event.inputs.channel || 'serverchan' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BARK_URL: ${{ secrets.BARK_URL }}
+          SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
