@@ -22,6 +22,8 @@ DATA_JSON = os.path.join(PUBLIC_DIR, "data.json")
 
 MAX_NODES = 4
 MAX_PER_GROUP = 2
+# 延迟预筛：超过这个毫秒数的节点不收录（可用环境变量 POOL_MAX_LATENCY_MS 调整）
+MAX_LATENCY_MS = int(os.environ.get("POOL_MAX_LATENCY_MS", "6000"))
 US_KEYS = ("美国", "美國", "united states", "usa", "america")
 CA_KEYS = ("加拿大", "canada")
 # 这些地区 OpenAI / 部分服务直接不可用，做兜底也没意义
@@ -122,7 +124,7 @@ def main() -> int:
 
     latency = load_latency()
     text = read_text(src)
-    cands, seen = [], set()
+    cands, seen, dropped = [], set(), []
     for line in text.splitlines():
         if not line.startswith("vless://"):
             continue
@@ -139,11 +141,15 @@ def main() -> int:
         rank = region_rank(name)
         if rank is None:
             continue
+        lat = latency.get(name)
+        if lat is not None and lat > MAX_LATENCY_MS:
+            dropped.append("%s(%sms)" % (name, lat))
+            continue
         node["_rank"] = rank
-        node["_lat"] = latency.get(name, 99999)
+        node["_lat"] = lat if lat is not None else -1
         cands.append(node)
 
-    cands.sort(key=lambda n: (n["_rank"], n["_lat"]))
+    cands.sort(key=lambda n: (n["_rank"], n["_lat"] if n["_lat"] > 0 else 99999))
     picked, per_group = [], {}
     for node in cands:
         r = node["_rank"]
@@ -180,6 +186,8 @@ def main() -> int:
         f.write("\n")
     detail = ", ".join("%s<-%s(%sms)" % (n["name"], n["src_name"], n["latency_ms"]) for n in out)
     print("us_pool written: %s, picked=%d (%s)" % (dst, len(out), detail or "none"))
+    if dropped:
+        print("过滤掉延迟 > %dms 的候选: %s" % (MAX_LATENCY_MS, ", ".join(dropped)))
     return 0
 
 
