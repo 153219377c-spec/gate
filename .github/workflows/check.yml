@@ -101,6 +101,16 @@ jobs:
 
       # 生成 N1/OpenClash 专用完整配置（不含 secret/认证，由盒子面板注入），
       # 既部署到 Pages 作主源，也提交回仓库供 jsDelivr 作兜底源。
+      # 每日从订阅里挑北美备用节点（美国优先、其次加拿大），供 N1 高环境组兜底
+      - name: Pick NA backup nodes
+        run: |
+          if [ -s /tmp/sub.b64 ]; then
+            python tools/pick_us_nodes.py /tmp/sub.b64 tools/us_pool.json || echo '[]' > tools/us_pool.json
+          else
+            echo '[]' > tools/us_pool.json
+            echo "missing sub file, empty pool"
+          fi
+
       - name: Generate N1 config
         run: |
           python tools/make_n1_config.py public/router.n1.yaml
@@ -168,6 +178,7 @@ jobs:
           # N1 适配版配置提交回仓库，供 jsDelivr 兜底源读取（public/ 被 gitignore，需 -f 强制纳入）
           git add snapshots/nodes.txt
           git add -f public/router.n1.yaml
+          git add -f tools/us_pool.json
           git commit -m "chore: daily nodes snapshot + n1 config $(date -u +%Y-%m-%d)" || echo "nothing to commit"
           git push || echo "push skipped"
 
