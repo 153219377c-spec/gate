@@ -1,15 +1,1 @@
-[
- {
-  "name": "备用-CA-01",
-  "type": "vless",
-  "server": "cf.nyanya.moe",
-  "port": 443,
-  "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
-  "sni": "edge.chengchunyang.ggff.net",
-  "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClVfVAoFDgwAVx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4UUR8=",
-  "fp": "chrome",
-  "skip-cert-verify": true,
-  "src_name": "加拿大-住宅-01"
- }
-]
+[]
