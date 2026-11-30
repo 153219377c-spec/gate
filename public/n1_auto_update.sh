@@ -3,9 +3,9 @@
 # 云端三源依次拉取完整 clash 配置 -> 静态/语法校验 -> 备份 -> 覆盖源配置 -> 重启 -> 健康检查 -> 失败自动回滚。
 # 原则：任一步失败都不破坏现网；secret/认证/端口由 OpenClash 面板(UCI)注入，本脚本不下发私有字段。
 
-PRIMARY_URL="https://153219377c-spec.github.io/gate/router.n1.yaml"
+PRIMARY_URL="https://raw.githubusercontent.com/153219377c-spec/gate/main/public/router.n1.yaml"
 FALLBACK_URL="https://cdn.jsdelivr.net/gh/153219377c-spec/gate@main/public/router.n1.yaml"
-THIRD_URL="https://raw.githubusercontent.com/153219377c-spec/gate/main/public/router.n1.yaml"
+THIRD_URL="https://153219377c-spec.github.io/gate/router.n1.yaml"
 
 SRC_CFG="/etc/openclash/config/router.yaml"
 RUN_CFG="/etc/openclash/router.yaml"
