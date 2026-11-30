@@ -24,6 +24,8 @@ MAX_NODES = 4
 MAX_PER_GROUP = 2
 US_KEYS = ("美国", "美國", "united states", "usa", "america")
 CA_KEYS = ("加拿大", "canada")
+# 这些地区 OpenAI / 部分服务直接不可用，做兜底也没意义
+BLOCK_KEYS = ("俄罗斯", "伊朗", "朝鲜", "古巴", "叙利亚", "白俄罗斯", "russia", "iran")
 
 
 def read_text(path):
@@ -103,8 +105,10 @@ def load_latency():
 
 
 def region_rank(name):
-    """0=美国 1=加拿大 2=其他住宅（仅最后兜底）"""
+    """0=美国 1=加拿大 2=其他可用地区（仅最后兜底）；不可用地区返回 None"""
     low = name.lower()
+    if any(k in low for k in BLOCK_KEYS):
+        return None
     if any(k in low for k in US_KEYS):
         return 0
     if any(k in low for k in CA_KEYS):
@@ -132,7 +136,10 @@ def main() -> int:
         if key in seen:
             continue
         seen.add(key)
-        node["_rank"] = region_rank(name)
+        rank = region_rank(name)
+        if rank is None:
+            continue
+        node["_rank"] = rank
         node["_lat"] = latency.get(name, 99999)
         cands.append(node)
 
