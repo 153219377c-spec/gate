@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""从机场订阅（worker /sub 输出）里挑出北美（美国优先、其次加拿大）节点，
-写成 tools/us_pool.json，供 make_n1_config.py 作为 🏠 高环境的备用节点使用。
+"""从机场订阅（worker /sub 输出）里挑北美备用节点，供 make_n1_config.py 使用。
 
-设计原则：
-- 订阅里没有北美节点时输出空列表（保留上一份不会被引用，配置也不引用它们）；
-- 只做字段整理与去重，不做网络探测：上游节点是否可用由 vpngate.py 的检测流水线保证，
-  运行期的存活由 mihomo fallback 的健康检查兜底；
-- 结果按 美国 -> 加拿大 排序，最多 MAX_NODES 个。
+挑选口径：
+- 只考虑今天检测通过、且仍在最新 nodes.txt 里的节点（避免引用过期条目）；
+- 排序：美国 > 加拿大 > 其他住宅中继（最后兜底），同档内按检测延迟升序；
+- 每档最多 MAX_PER_GROUP 个，总数最多 MAX_NODES；
+- 订阅里没有可用节点时输出空列表，配置也就不引用任何备用节点。
 
 用法: python tools/pick_us_nodes.py <sub_file|-> [out_json]
 """
@@ -16,11 +15,15 @@ import os
 import sys
 from urllib.parse import parse_qs, unquote, urlsplit
 
-MAX_NODES = 4
-US_KEYS = ("美国", "美國", "united states", "us-", "-us", "usa", "america")
-CA_KEYS = ("加拿大", "canada")
-
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PUBLIC_DIR = os.path.join(SCRIPT_DIR, os.pardir, "public")
+NODES_TXT = os.path.join(PUBLIC_DIR, "nodes.txt")
+DATA_JSON = os.path.join(PUBLIC_DIR, "data.json")
+
+MAX_NODES = 4
+MAX_PER_GROUP = 2
+US_KEYS = ("美国", "美國", "united states", "usa", "america")
+CA_KEYS = ("加拿大", "canada")
 
 
 def read_text(path):
@@ -47,7 +50,7 @@ def parse_vless(uri):
     q = parse_qs(u.query)
     name = unquote(u.fragment or "").strip()
     if not name:
-        name = f"{u.hostname}:{u.port}"
+        name = "%s:%s" % (u.hostname, u.port)
     return {
         "src_name": name,
         "type": "vless",
@@ -61,45 +64,96 @@ def parse_vless(uri):
     }
 
 
+def load_latency():
+    """name -> 检测延迟(ms)，只保留今天成功且仍在 nodes.txt 的节点。"""
+    if not (os.path.exists(NODES_TXT) and os.path.exists(DATA_JSON)):
+        return {}
+    fresh = {}
+    for line in open(NODES_TXT, "r", encoding="utf-8", errors="replace"):
+        line = line.strip()
+        if not line or "#" not in line or "$sstp://" not in line:
+            continue
+        head, tail = line.split("$sstp://", 1)
+        try:
+            name = head.split("#", 1)[1].strip()
+            hostport = tail.rsplit("@", 1)[1]
+            host, port = hostport.rsplit(":", 1)
+        except Exception:
+            continue
+        fresh[name] = (host.strip(), int(port))
+    if not fresh:
+        return {}
+    try:
+        data = json.load(open(DATA_JSON, "r", encoding="utf-8"))
+    except Exception:
+        return {}
+    metrics = {}
+    for grp in (data.get("countries") or {}).values():
+        for node in grp.get("nodes") or []:
+            if not node.get("success"):
+                continue
+            key = (node.get("host"), node.get("port"))
+            lat = node.get("latency_ms")
+            metrics[key] = int(lat) if isinstance(lat, (int, float)) and lat > 0 else 99999
+    out = {}
+    for name, key in fresh.items():
+        if key in metrics:
+            out[name] = metrics[key]
+    return out
+
+
 def region_rank(name):
+    """0=美国 1=加拿大 2=其他住宅（仅最后兜底）"""
     low = name.lower()
     if any(k in low for k in US_KEYS):
         return 0
     if any(k in low for k in CA_KEYS):
         return 1
-    return None
+    return 2
 
 
 def main() -> int:
     src = sys.argv[1] if len(sys.argv) > 1 else "-"
     dst = sys.argv[2] if len(sys.argv) > 2 else os.path.join(SCRIPT_DIR, "us_pool.json")
 
+    latency = load_latency()
     text = read_text(src)
-    picked, seen = [], set()
+    cands, seen = [], set()
     for line in text.splitlines():
         if not line.startswith("vless://"):
             continue
         node = parse_vless(line)
         if not node:
             continue
-        rank = region_rank(node["src_name"])
-        if rank is None:
+        name = node["src_name"]
+        if latency and name not in latency:
             continue
         key = (node["server"], node["port"], node["path"])
         if key in seen:
             continue
         seen.add(key)
-        node["_rank"] = rank
-        picked.append(node)
+        node["_rank"] = region_rank(name)
+        node["_lat"] = latency.get(name, 99999)
+        cands.append(node)
 
-    picked.sort(key=lambda n: n["_rank"])
-    picked = picked[:MAX_NODES]
-    labels = {0: "US", 1: "CA"}
-    out = []
-    for i, node in enumerate(picked, 1):
+    cands.sort(key=lambda n: (n["_rank"], n["_lat"]))
+    picked, per_group = [], {}
+    for node in cands:
+        r = node["_rank"]
+        if per_group.get(r, 0) >= MAX_PER_GROUP:
+            continue
+        per_group[r] = per_group.get(r, 0) + 1
+        picked.append(node)
+        if len(picked) >= MAX_NODES:
+            break
+
+    labels = {0: "US", 1: "CA", 2: "池"}
+    counters, out = {}, []
+    for node in picked:
         tag = labels[node["_rank"]]
+        counters[tag] = counters.get(tag, 0) + 1
         out.append({
-            "name": f"备用-{tag}-{i:02d}",
+            "name": "备用-%s-%02d" % (tag, counters[tag]),
             "type": "vless",
             "server": node["server"],
             "port": node["port"],
@@ -110,14 +164,15 @@ def main() -> int:
             "fp": node["fp"],
             "skip-cert-verify": True,
             "src_name": node["src_name"],
+            "latency_ms": node["_lat"],
         })
 
     os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
     with open(dst, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print(f"us_pool written: {dst}, picked={len(out)} "
-          f"({', '.join(n['name'] + '<-' + n['src_name'] for n in out) or 'none'})")
+    detail = ", ".join("%s<-%s(%sms)" % (n["name"], n["src_name"], n["latency_ms"]) for n in out)
+    print("us_pool written: %s, picked=%d (%s)" % (dst, len(out), detail or "none"))
     return 0
 
 
