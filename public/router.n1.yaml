@@ -204,7 +204,7 @@ proxies:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-01
     type: vless
-    server: cdn.204910.best
+    server: saas.sin.fan
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -214,12 +214,12 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClNUUgwEBQ0OVB4JQlBbUkIDDFVDEAEWR1ZAWRpcCQEdUx8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCllfVQ8ABQoCUB4JQlBbUkIDDFVDEAEWR1ZAWRpcAQEYGw==
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-02
     type: vless
-    server: cdn.ctn32.us.kg
+    server: p.etime.vip
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -229,7 +229,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClBXVQ0GBA8PVR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQwcXh8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldeUw0GBA8PUB4JQlBbUkIDDFVDEAEWR1ZAWRpcCQwUVh8=
       headers:
         Host: edge.chengchunyang.ggff.net
 
