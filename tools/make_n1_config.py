@@ -15,6 +15,8 @@ import sys
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_FILE = os.path.join(SCRIPT_DIR, "static_nodes.json")
+# 每日挑选的北美备用池（pick_us_nodes.py 产出，可能为空）
+POOL_FILE = os.path.join(SCRIPT_DIR, "us_pool.json")
 
 # 命中走 🏠 高环境组的域名（DOMAIN-SUFFIX），与线上 N1 现状保持一致
 HIGH_ENV_DOMAINS = [
@@ -112,6 +114,25 @@ def render_vless(p):
     ]
 
 
+def load_pool():
+    """读取每日自动挑选的北美备用池，失败时返回空列表（不阻塞主配置）。"""
+    if not os.path.exists(POOL_FILE):
+        return []
+    try:
+        data = json.load(open(POOL_FILE, encoding="utf-8"))
+    except Exception as e:
+        print(f"us_pool.json 解析失败: {e}", file=sys.stderr)
+        return []
+    if not isinstance(data, list):
+        return []
+    out = []
+    for p in data:
+        if not isinstance(p, dict) or not p.get("server") or not p.get("uuid"):
+            continue
+        out.append(p)
+    return out
+
+
 def main() -> int:
     dst = sys.argv[1] if len(sys.argv) > 1 else "public/router.n1.yaml"
     data = json.load(open(STATIC_FILE, encoding="utf-8"))
@@ -124,10 +145,23 @@ def main() -> int:
     high_names = [p["name"] for p in high]
     general_names = [p["name"] for p in general]
 
+    pool = load_pool()
+    used = {(p.get("server"), int(p.get("port", 443)), (p.get("ws-opts") or {}).get("path") or p.get("path")) for p in high + general}
+    pool_nodes = []
+    for p in pool:
+        key = (p.get("server"), int(p.get("port", 443)), p.get("path"))
+        if key in used or p["name"] in high_names or p["name"] in general_names:
+            continue
+        used.add(key)
+        pool_nodes.append(p)
+    pool_names = [p["name"] for p in pool_nodes]
+
     lines = [HEAD.rstrip("\n")]
     for p in high:
         lines.extend(render_ss(p) if p["type"] == "ss" else render_vless(p))
     for p in general:
+        lines.extend(render_vless(p))
+    for p in pool_nodes:
         lines.extend(render_vless(p))
 
     lines.append("")
@@ -149,6 +183,11 @@ def main() -> int:
         lines.append("    proxies:")
         for n in high_names:
             lines.append(f"      - {n}")
+        # 北美备用池里真正的美国节点排在固定 SS 之后；其余（加拿大等慢速住宅中继）放最后兜底
+        pool_us = [n for n in pool_names if n.startswith("备用-US")]
+        pool_other = [n for n in pool_names if not n.startswith("备用-US")]
+        for n in pool_us:
+            lines.append(f"      - {n}")
         backup_order = ["普通-美国-01","普通-日本-01","普通-新加坡-01","普通-韩国-01","普通-德国-01","普通-加拿大-01","普通-新加坡-02","普通-韩国-02","普通-韩国-03","普通-新加坡-03"]
         for n in backup_order:
             if n in general_names:
@@ -156,6 +195,8 @@ def main() -> int:
         for n in general_names:
             if n not in backup_order:
                 lines.append(f"      - {n}")
+        for n in pool_other:
+            lines.append(f"      - {n}")
 
     if general_names:
         lines.append("  - name: 🌐 普通测速")
@@ -181,7 +222,7 @@ def main() -> int:
     os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
     with open(dst, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
-    print(f"router.n1.yaml written: {dst}, high={len(high_names)}, general={len(general_names)}")
+    print(f"router.n1.yaml written: {dst}, high={len(high_names)}, general={len(general_names)}, pool={len(pool_names)}")
     return 0
 
 
