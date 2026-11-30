@@ -202,6 +202,21 @@ proxies:
       path: /
       headers:
         Host: edge.chengchunyang.ggff.net
+  - name: 备用-CA-01
+    type: vless
+    server: cf.nyanya.moe
+    port: 443
+    uuid: b0f25555-b072-4792-8f88-fb6dafe91697
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    servername: edge.chengchunyang.ggff.net
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClVfVAoFDgwAVx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4UUR8=
+      headers:
+        Host: edge.chengchunyang.ggff.net
 
 proxy-groups:
   - name: 🚀 节点选择
@@ -226,6 +241,7 @@ proxy-groups:
       - 普通-韩国-02
       - 普通-韩国-03
       - 普通-新加坡-03
+      - 备用-CA-01
   - name: 🌐 普通测速
     type: url-test
     url: 'https://cp.cloudflare.com/generate_204'
