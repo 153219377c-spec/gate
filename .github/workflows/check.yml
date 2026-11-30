@@ -165,8 +165,9 @@ jobs:
           git config user.email "gate-bot@users.noreply.github.com"
           mkdir -p snapshots
           cp public/nodes.txt snapshots/nodes.txt
-          # N1 适配版配置提交回仓库，供 jsDelivr 兜底源读取
-          git add snapshots/nodes.txt public/router.n1.yaml
+          # N1 适配版配置提交回仓库，供 jsDelivr 兜底源读取（public/ 被 gitignore，需 -f 强制纳入）
+          git add snapshots/nodes.txt
+          git add -f public/router.n1.yaml
           git commit -m "chore: daily nodes snapshot + n1 config $(date -u +%Y-%m-%d)" || echo "nothing to commit"
           git push || echo "push skipped"
 
