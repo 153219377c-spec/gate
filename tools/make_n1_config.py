@@ -58,6 +58,21 @@ dns:
   fallback:
     - 1.1.1.1
     - 8.8.8.8
+sniffer:
+  enable: true
+  force-dns-mapping: true
+  parse-pure-ip: true
+  override-destination: false
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - 'Mijia Cloud'
+    - '+.push.apple.com'
 proxies:
 """
 
@@ -128,10 +143,19 @@ def main() -> int:
 
     if high_names:
         lines.append("  - name: 🏠 高环境")
-        lines.append("    type: select")
+        lines.append("    type: fallback")
+        lines.append("    url: 'https://www.gstatic.com/generate_204'")
+        lines.append("    interval: 300")
         lines.append("    proxies:")
         for n in high_names:
             lines.append(f"      - {n}")
+        backup_order = ["普通-美国-01","普通-日本-01","普通-新加坡-01","普通-韩国-01","普通-德国-01","普通-加拿大-01","普通-新加坡-02","普通-韩国-02","普通-韩国-03","普通-新加坡-03"]
+        for n in backup_order:
+            if n in general_names:
+                lines.append(f"      - {n}")
+        for n in general_names:
+            if n not in backup_order:
+                lines.append(f"      - {n}")
 
     if general_names:
         lines.append("  - name: 🌐 普通测速")
@@ -155,7 +179,7 @@ def main() -> int:
     lines.append("")
 
     os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
-    with open(dst, "w", encoding="utf-8") as f:
+    with open(dst, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
     print(f"router.n1.yaml written: {dst}, high={len(high_names)}, general={len(general_names)}")
     return 0
