@@ -202,21 +202,6 @@ proxies:
       path: /
       headers:
         Host: edge.chengchunyang.ggff.net
-  - name: 备用-US-01
-    type: vless
-    server: saas.sin.fan
-    port: 443
-    uuid: b0f25555-b072-4792-8f88-fb6dafe91697
-    udp: true
-    tls: true
-    skip-cert-verify: true
-    servername: edge.chengchunyang.ggff.net
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCllTVw8EAggHUx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4cUh8=
-      headers:
-        Host: edge.chengchunyang.ggff.net
   - name: 备用-池-01
     type: vless
     server: china-unicom.cname.cloudflare.468123.xyz
@@ -229,12 +214,12 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCllUUgsGDw8EWh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQwaVR8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClVfUgAABgoPUB4JQlBbUkIDDFVDEAEWR1ZAWRpcCQocVR8=
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-02
     type: vless
-    server: saas.sin.fan
+    server: best.hzample.kdns.fr
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -244,7 +229,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClNQUgAFAQgEWx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4bVR8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldUVwoAAgwAUB4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ8YUh8=
       headers:
         Host: edge.chengchunyang.ggff.net
 
@@ -261,7 +246,6 @@ proxy-groups:
     interval: 300
     proxies:
       - 美国-固定SS-01
-      - 备用-US-01
       - 普通-美国-01
       - 普通-日本-01
       - 普通-新加坡-01
