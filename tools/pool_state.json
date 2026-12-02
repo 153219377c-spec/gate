@@ -1,19 +1,19 @@
 {
  "empty_streak": 0,
  "last_alert_date": null,
- "last_check_date": "2026-12-01",
+ "last_check_date": "2026-12-02",
  "pool_size": 2,
- "last_nonempty_date": "2026-12-01",
+ "last_nonempty_date": "2026-12-02",
  "last_pool": [
   {
    "name": "备用-池-01",
-   "src": "日本-住宅-01",
-   "lat": 3059
+   "src": "匈牙利-住宅-01",
+   "lat": 2828
   },
   {
    "name": "备用-池-02",
-   "src": "哥伦比亚-住宅-01",
-   "lat": 3179
+   "src": "日本-机房-01",
+   "lat": 2944
   }
  ]
 }
