@@ -1,30 +1,58 @@
 [
  {
-  "name": "备用-池-01",
+  "name": "备用-CA-01",
   "type": "vless",
-  "server": "www.mfyx.cn",
+  "server": "cdn.ctn32.us.kg",
   "port": 443,
   "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
   "sni": "edge.chengchunyang.ggff.net",
   "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClBQXQAJAQEGUB4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4ZVh8=",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClVUVA0AAAkPVR4JQlBbUkIDDFVDEAEWR1ZAWRpcAQEYGw==",
   "fp": "chrome",
   "skip-cert-verify": true,
-  "src_name": "匈牙利-住宅-01",
-  "latency_ms": 2828
+  "src_name": "加拿大-住宅-01",
+  "latency_ms": 1214
+ },
+ {
+  "name": "备用-CA-02",
+  "type": "vless",
+  "server": "p.etime.vip",
+  "port": 443,
+  "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
+  "sni": "edge.chengchunyang.ggff.net",
+  "host": "edge.chengchunyang.ggff.net",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClJUVQkJAAEPWx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQAVUB8=",
+  "fp": "chrome",
+  "skip-cert-verify": true,
+  "src_name": "加拿大-住宅-02",
+  "latency_ms": 1815
+ },
+ {
+  "name": "备用-池-01",
+  "type": "vless",
+  "server": "p.etime.vip",
+  "port": 443,
+  "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
+  "sni": "edge.chengchunyang.ggff.net",
+  "host": "edge.chengchunyang.ggff.net",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClRTVAoDAgkCUR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQAaUR8=",
+  "fp": "chrome",
+  "skip-cert-verify": true,
+  "src_name": "日本-住宅-01",
+  "latency_ms": 2030
  },
  {
   "name": "备用-池-02",
   "type": "vless",
-  "server": "cf.877774.xyz",
+  "server": "cmcc.vvvv.ee",
   "port": 443,
   "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
   "sni": "edge.chengchunyang.ggff.net",
   "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBJDBg0PBhRHRlcaUwVWHFpFUFtKFR5ZV1kWGxtCQkoSGgIZUlFL",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClJeUw4IAQsHUR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQsYVB8=",
   "fp": "chrome",
   "skip-cert-verify": true,
-  "src_name": "日本-机房-01",
-  "latency_ms": 2944
+  "src_name": "日本-住宅-02",
+  "latency_ms": 2260
  }
 ]
