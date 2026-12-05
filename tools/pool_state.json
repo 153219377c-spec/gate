@@ -1,29 +1,24 @@
 {
  "empty_streak": 0,
  "last_alert_date": null,
- "last_check_date": "2026-12-04",
- "pool_size": 4,
- "last_nonempty_date": "2026-12-04",
+ "last_check_date": "2026-12-05",
+ "pool_size": 3,
+ "last_nonempty_date": "2026-12-05",
  "last_pool": [
   {
-   "name": "备用-CA-01",
-   "src": "加拿大-住宅-01",
-   "lat": 1214
-  },
-  {
-   "name": "备用-CA-02",
-   "src": "加拿大-住宅-02",
-   "lat": 1815
+   "name": "备用-US-01",
+   "src": "美国-住宅-01",
+   "lat": 1764
   },
   {
    "name": "备用-池-01",
-   "src": "日本-住宅-01",
-   "lat": 2030
+   "src": "罗马尼亚-机房-01",
+   "lat": 1891
   },
   {
    "name": "备用-池-02",
-   "src": "日本-住宅-02",
-   "lat": 2260
+   "src": "日本-机房-01",
+   "lat": 2295
   }
  ]
 }
