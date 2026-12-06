@@ -202,9 +202,9 @@ proxies:
       path: /
       headers:
         Host: edge.chengchunyang.ggff.net
-  - name: 备用-US-01
+  - name: 备用-CA-01
     type: vless
-    server: cf.nyanya.moe
+    server: cdn.ctn32.us.kg
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -214,7 +214,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClNXUw4IBw4PWh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ8YVh8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClNSUwoEDwEBUR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQAUUx8=
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-01
@@ -229,12 +229,12 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRA1GAQ8BEhdeRlxZBUdIXFBBFxkPEl9FRg8OAw0BUA==
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClBfXAEBDgsGVh4JQlBbUkIDDFVDEAEWR1ZAWRpcAQEYGw==
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-02
     type: vless
-    server: best.hzample.kdns.fr
+    server: cf.877774.xyz
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -244,7 +244,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRA5XEQVICklUWF5ATF4DRhcZF0VCEEQVCBkABEQ=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClBfVgoFBAwAWx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQAbVR8=
       headers:
         Host: edge.chengchunyang.ggff.net
 
@@ -261,7 +261,6 @@ proxy-groups:
     interval: 300
     proxies:
       - 美国-固定SS-01
-      - 备用-US-01
       - 普通-美国-01
       - 普通-日本-01
       - 普通-新加坡-01
@@ -272,6 +271,7 @@ proxy-groups:
       - 普通-韩国-02
       - 普通-韩国-03
       - 普通-新加坡-03
+      - 备用-CA-01
       - 备用-池-01
       - 备用-池-02
   - name: 🌐 普通测速
