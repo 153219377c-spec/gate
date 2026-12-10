@@ -202,9 +202,9 @@ proxies:
       path: /
       headers:
         Host: edge.chengchunyang.ggff.net
-  - name: 备用-US-01
+  - name: 备用-CA-01
     type: vless
-    server: www.mfyx.cn
+    server: cmcc.vvvv.ee
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -214,27 +214,12 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCllVVwkJAgwHVR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQodVB8=
-      headers:
-        Host: edge.chengchunyang.ggff.net
-  - name: 备用-US-02
-    type: vless
-    server: cf.nyanya.moe
-    port: 443
-    uuid: b0f25555-b072-4792-8f88-fb6dafe91697
-    udp: true
-    tls: true
-    skip-cert-verify: true
-    servername: edge.chengchunyang.ggff.net
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClVTVAAIAg4HUh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ0cUB8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClBXVAkAAQgCUx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQoZVx8=
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-01
     type: vless
-    server: cdn.ctn32.us.kg
+    server: cfsaas.080112.xyz
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -244,12 +229,12 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRAFTEBIVFlgfWUlSDFcRHFtQQRcBQEBYQFkWDQALH0U=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBFYCQAUF1ZfGFZHB14BRRtbUEEPThJHXV9AFQMLFAob
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-02
     type: vless
-    server: saas.sin.fan
+    server: cf.877774.xyz
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -259,7 +244,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldTUQ0BBgkDUx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4eXx8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClheUggJBgAGVx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQocVR8=
       headers:
         Host: edge.chengchunyang.ggff.net
 
@@ -276,8 +261,6 @@ proxy-groups:
     interval: 300
     proxies:
       - 美国-固定SS-01
-      - 备用-US-01
-      - 备用-US-02
       - 普通-美国-01
       - 普通-日本-01
       - 普通-新加坡-01
@@ -288,6 +271,7 @@ proxy-groups:
       - 普通-韩国-02
       - 普通-韩国-03
       - 普通-新加坡-03
+      - 备用-CA-01
       - 备用-池-01
       - 备用-池-02
   - name: 🌐 普通测速
