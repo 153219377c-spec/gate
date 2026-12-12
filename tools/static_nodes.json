@@ -1,5 +1,16 @@
 {
- "high": [],
+ "high": [
+  {
+   "name": "美国-固定SS-02",
+   "type": "ss",
+   "server": "104.168.187.130",
+   "port": 8388,
+   "cipher": "aes-256-gcm",
+   "password": "mQ7vK2pR9sT4xW8z",
+   "udp": true,
+   "note": "RackNerd 洛杉矶 固定IP（AS36352 HostPapa），2026-12-12 起；Firstrade 登录页 200，出口稳定"
+  }
+ ],
  "general": [
   {
    "name": "普通-韩国-01",
