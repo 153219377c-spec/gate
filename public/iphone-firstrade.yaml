@@ -22,14 +22,6 @@ dns:
     - https://208.67.222.222/dns-query
 
 proxies:
-  - name: 美国-固定SS-01
-    type: ss
-    server: 207.67.150.180
-    port: 11588
-    cipher: aes-256-gcm
-    password: "1122"
-    udp: true
-
   - name: 美国-住宅-01
     type: vless
     server: best.hzample.kdns.fr
@@ -37,7 +29,7 @@ proxies:
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
     tls: true
-    skip-cert-verify: false
+    skip-cert-verify: true
     servername: edge.chengchunyang.ggff.net
     client-fingerprint: chrome
     network: ws
@@ -53,7 +45,7 @@ proxies:
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
     tls: true
-    skip-cert-verify: false
+    skip-cert-verify: true
     servername: edge.chengchunyang.ggff.net
     client-fingerprint: chrome
     network: ws
@@ -82,7 +74,6 @@ proxy-groups:
   - name: 🇺🇸 美国节点
     type: select
     proxies:
-      - 美国-固定SS-01
       - 美国-住宅-01
       - 美国-住宅-02
       - 普通-美国-01
@@ -94,7 +85,6 @@ proxy-groups:
     interval: 300
     tolerance: 50
     proxies:
-      - 美国-固定SS-01
       - 美国-住宅-01
       - 美国-住宅-02
       - 普通-美国-01
