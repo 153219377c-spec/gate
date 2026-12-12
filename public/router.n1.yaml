@@ -268,14 +268,18 @@ proxy-groups:
     type: select
     proxies:
       - 🏠 高环境
+      - 🇺🇸 券商
       - 🌐 普通测速
       - DIRECT
+  - name: 🇺🇸 券商
+    type: select
+    proxies:
+      - 美国-固定SS-02
   - name: 🏠 高环境
     type: fallback
     url: 'https://www.gstatic.com/generate_204'
     interval: 300
     proxies:
-      - 美国-固定SS-02
       - 备用-US-01
       - 备用-US-02
       - 普通-美国-01
@@ -310,6 +314,9 @@ proxy-groups:
 rules:
   - GEOSITE,cn,DIRECT
   - GEOIP,CN,DIRECT
+  - DOMAIN-SUFFIX,firstrade.com,🇺🇸 券商
+  - DOMAIN-SUFFIX,firstrade.net,🇺🇸 券商
+  - DOMAIN-SUFFIX,firstrade.info,🇺🇸 券商
   - DOMAIN-SUFFIX,openai.com,🏠 高环境
   - DOMAIN-SUFFIX,chatgpt.com,🏠 高环境
   - DOMAIN-SUFFIX,oaiusercontent.com,🏠 高环境
@@ -324,7 +331,6 @@ rules:
   - DOMAIN-SUFFIX,ttwstatic.com,🏠 高环境
   - DOMAIN-SUFFIX,x.ai,🏠 高环境
   - DOMAIN-SUFFIX,grok.x.ai,🏠 高环境
-  - DOMAIN-SUFFIX,firstrade.com,🏠 高环境
   - DOMAIN-SUFFIX,gemini.google.com,🏠 高环境
   - DOMAIN-SUFFIX,aisandbox.google.com,🏠 高环境
   - DOMAIN-SUFFIX,cloudflare.com,🏠 高环境
