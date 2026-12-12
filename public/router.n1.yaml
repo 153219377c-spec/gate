@@ -45,6 +45,15 @@ sniffer:
     - 'Mijia Cloud'
     - '+.push.apple.com'
 proxies:
+  - name: 美国-HY2-01
+    type: hysteria2
+    server: 104.168.187.130
+    port: 443
+    password: Hy2firstrade2026x
+    sni: www.bing.com
+    skip-cert-verify: true
+    up: "30 Mbps"
+    down: "100 Mbps"
   - name: 美国-固定SS-02
     type: ss
     server: 104.168.187.130
@@ -280,6 +289,7 @@ proxy-groups:
     url: 'https://www.gstatic.com/generate_204'
     interval: 300
     proxies:
+      - 美国-HY2-01
       - 备用-US-01
       - 备用-US-02
       - 普通-美国-01
