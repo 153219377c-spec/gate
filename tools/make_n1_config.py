@@ -169,13 +169,14 @@ def main() -> int:
     lines.append("  - name: 🚀 节点选择")
     lines.append("    type: select")
     lines.append("    proxies:")
-    if high_names:
+    high_group = bool(high_names or general_names or pool_names)
+    if high_group:
         lines.append("      - 🏠 高环境")
     if general_names:
         lines.append("      - 🌐 普通测速")
     lines.append("      - DIRECT")
 
-    if high_names:
+    if high_group:
         lines.append("  - name: 🏠 高环境")
         lines.append("    type: fallback")
         lines.append("    url: 'https://www.gstatic.com/generate_204'")
@@ -212,7 +213,7 @@ def main() -> int:
     lines.append("rules:")
     lines.append("  - GEOSITE,cn,DIRECT")
     lines.append("  - GEOIP,CN,DIRECT")
-    if high_names:
+    if high_group:
         for d in HIGH_ENV_DOMAINS:
             lines.append(f"  - DOMAIN-SUFFIX,{d},🏠 高环境")
     fallback = "🌐 普通测速" if general_names else ("🏠 高环境" if high_names else "DIRECT")
