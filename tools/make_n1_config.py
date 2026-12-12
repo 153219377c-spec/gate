@@ -225,7 +225,7 @@ def main() -> int:
         lines.append("  - name: 🏠 高环境")
         lines.append("    type: fallback")
         lines.append("    url: 'https://www.gstatic.com/generate_204'")
-        lines.append("    interval: 300")
+        lines.append("    interval: 60")
         lines.append("    proxies:")
         for n in fast_names:
             lines.append(f"      - {n}")
