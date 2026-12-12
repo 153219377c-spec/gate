@@ -169,12 +169,22 @@ def main() -> int:
     lines.append("  - name: 🚀 节点选择")
     lines.append("    type: select")
     lines.append("    proxies:")
-    high_group = bool(high_names or general_names or pool_names)
+    high_group = bool(general_names or pool_names)
+    broker_names = high_names
     if high_group:
         lines.append("      - 🏠 高环境")
+    if broker_names:
+        lines.append("      - 🇺🇸 券商")
     if general_names:
         lines.append("      - 🌐 普通测速")
     lines.append("      - DIRECT")
+
+    if broker_names:
+        lines.append("  - name: 🇺🇸 券商")
+        lines.append("    type: select")
+        lines.append("    proxies:")
+        for n in broker_names:
+            lines.append(f"      - {n}")
 
     if high_group:
         lines.append("  - name: 🏠 高环境")
@@ -182,9 +192,7 @@ def main() -> int:
         lines.append("    url: 'https://www.gstatic.com/generate_204'")
         lines.append("    interval: 300")
         lines.append("    proxies:")
-        for n in high_names:
-            lines.append(f"      - {n}")
-        # 北美备用池里真正的美国节点排在固定 SS 之后；其余（加拿大等慢速住宅中继）放最后兜底
+        # 固定美国 IP 只给券商用，避免把大流量站点也压到慢线路上
         pool_us = [n for n in pool_names if n.startswith("备用-US")]
         pool_other = [n for n in pool_names if not n.startswith("备用-US")]
         for n in pool_us:
@@ -213,10 +221,15 @@ def main() -> int:
     lines.append("rules:")
     lines.append("  - GEOSITE,cn,DIRECT")
     lines.append("  - GEOIP,CN,DIRECT")
+    if broker_names:
+        for d in ("firstrade.com", "firstrade.net", "firstrade.info"):
+            lines.append(f"  - DOMAIN-SUFFIX,{d},🇺🇸 券商")
     if high_group:
         for d in HIGH_ENV_DOMAINS:
+            if d == "firstrade.com":
+                continue
             lines.append(f"  - DOMAIN-SUFFIX,{d},🏠 高环境")
-    fallback = "🌐 普通测速" if general_names else ("🏠 高环境" if high_names else "DIRECT")
+    fallback = "🌐 普通测速" if general_names else ("🏠 高环境" if high_group else "DIRECT")
     lines.append(f"  - MATCH,{fallback}")
     lines.append("")
 
