@@ -52,8 +52,8 @@ proxies:
     password: Hy2firstrade2026x
     sni: www.bing.com
     skip-cert-verify: true
-    up: "30 Mbps"
-    down: "100 Mbps"
+    up: "15 Mbps"
+    down: "35 Mbps"
   - name: 美国-固定SS-02
     type: ss
     server: 104.168.187.130
@@ -329,8 +329,43 @@ rules:
   - DOMAIN-SUFFIX,firstrade.info,🇺🇸 券商
   - DOMAIN-SUFFIX,openai.com,🏠 高环境
   - DOMAIN-SUFFIX,chatgpt.com,🏠 高环境
+  - DOMAIN-SUFFIX,chat.com,🏠 高环境
   - DOMAIN-SUFFIX,oaiusercontent.com,🏠 高环境
   - DOMAIN-SUFFIX,auth0.openai.com,🏠 高环境
+  - DOMAIN-SUFFIX,sora.com,🏠 高环境
+  - DOMAIN-SUFFIX,anthropic.com,🏠 高环境
+  - DOMAIN-SUFFIX,claude.ai,🏠 高环境
+  - DOMAIN-SUFFIX,claudeusercontent.com,🏠 高环境
+  - DOMAIN-SUFFIX,gemini.google.com,🏠 高环境
+  - DOMAIN-SUFFIX,aistudio.google.com,🏠 高环境
+  - DOMAIN-SUFFIX,aisandbox.google.com,🏠 高环境
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,🏠 高环境
+  - DOMAIN-SUFFIX,bard.google.com,🏠 高环境
+  - DOMAIN-SUFFIX,makersuite.google.com,🏠 高环境
+  - DOMAIN-SUFFIX,copilot.microsoft.com,🏠 高环境
+  - DOMAIN-SUFFIX,copilot.cloud.microsoft,🏠 高环境
+  - DOMAIN-SUFFIX,perplexity.ai,🏠 高环境
+  - DOMAIN-SUFFIX,poe.com,🏠 高环境
+  - DOMAIN-SUFFIX,midjourney.com,🏠 高环境
+  - DOMAIN-SUFFIX,character.ai,🏠 高环境
+  - DOMAIN-SUFFIX,meta.ai,🏠 高环境
+  - DOMAIN-SUFFIX,x.ai,🏠 高环境
+  - DOMAIN-SUFFIX,grok.com,🏠 高环境
+  - DOMAIN-SUFFIX,grok.x.ai,🏠 高环境
+  - DOMAIN-SUFFIX,elevenlabs.io,🏠 高环境
+  - DOMAIN-SUFFIX,suno.com,🏠 高环境
+  - DOMAIN-SUFFIX,runwayml.com,🏠 高环境
+  - DOMAIN-SUFFIX,replicate.com,🏠 高环境
+  - DOMAIN-SUFFIX,together.ai,🏠 高环境
+  - DOMAIN-SUFFIX,groq.com,🏠 高环境
+  - DOMAIN-SUFFIX,openrouter.ai,🏠 高环境
+  - DOMAIN-SUFFIX,huggingface.co,🏠 高环境
+  - DOMAIN-SUFFIX,mistral.ai,🏠 高环境
+  - DOMAIN-SUFFIX,cursor.com,🏠 高环境
+  - DOMAIN-SUFFIX,cursor.sh,🏠 高环境
+  - DOMAIN-SUFFIX,codeium.com,🏠 高环境
+  - DOMAIN-SUFFIX,windsurf.com,🏠 高环境
+  - DOMAIN-SUFFIX,v0.dev,🏠 高环境
   - DOMAIN-SUFFIX,x.com,🏠 高环境
   - DOMAIN-SUFFIX,twitter.com,🏠 高环境
   - DOMAIN-SUFFIX,twimg.com,🏠 高环境
@@ -339,10 +374,6 @@ rules:
   - DOMAIN-SUFFIX,tiktok.com,🏠 高环境
   - DOMAIN-SUFFIX,tiktokcdn.com,🏠 高环境
   - DOMAIN-SUFFIX,ttwstatic.com,🏠 高环境
-  - DOMAIN-SUFFIX,x.ai,🏠 高环境
-  - DOMAIN-SUFFIX,grok.x.ai,🏠 高环境
-  - DOMAIN-SUFFIX,gemini.google.com,🏠 高环境
-  - DOMAIN-SUFFIX,aisandbox.google.com,🏠 高环境
   - DOMAIN-SUFFIX,cloudflare.com,🏠 高环境
   - DOMAIN-SUFFIX,cloudflareinsights.com,🏠 高环境
   - DOMAIN-SUFFIX,cloudflarestream.com,🏠 高环境
