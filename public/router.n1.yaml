@@ -45,6 +45,13 @@ sniffer:
     - 'Mijia Cloud'
     - '+.push.apple.com'
 proxies:
+  - name: 美国-固定SS-02
+    type: ss
+    server: 104.168.187.130
+    port: 8388
+    cipher: aes-256-gcm
+    password: mQ7vK2pR9sT4xW8z
+    udp: true
   - name: 普通-韩国-01
     type: vless
     server: 123.111.169.70
@@ -268,6 +275,7 @@ proxy-groups:
     url: 'https://www.gstatic.com/generate_204'
     interval: 300
     proxies:
+      - 美国-固定SS-02
       - 备用-US-01
       - 备用-US-02
       - 普通-美国-01
