@@ -114,6 +114,23 @@ def render_vless(p):
     ]
 
 
+def render_hy2(p):
+    out = [
+        f"  - name: {p['name']}",
+        "    type: hysteria2",
+        f"    server: {p['server']}",
+        f"    port: {p['port']}",
+        f"    password: {p['password']}",
+        f"    sni: {p.get('sni', '')}",
+        "    skip-cert-verify: true",
+    ]
+    if p.get("up"):
+        out.append(f'    up: "{p["up"]}"')
+    if p.get("down"):
+        out.append(f'    down: "{p["down"]}"')
+    return out
+
+
 def load_pool():
     """读取每日自动挑选的北美备用池，失败时返回空列表（不阻塞主配置）。"""
     if not os.path.exists(POOL_FILE):
@@ -136,17 +153,19 @@ def load_pool():
 def main() -> int:
     dst = sys.argv[1] if len(sys.argv) > 1 else "public/router.n1.yaml"
     data = json.load(open(STATIC_FILE, encoding="utf-8"))
+    fast = list(data.get("fast", []))
     high = list(data.get("high", []))
     general = list(data.get("general", []))
-    if not high and not general:
+    if not fast and not high and not general:
         print("static_nodes.json 无节点，放弃生成", file=sys.stderr)
         return 1
 
+    fast_names = [p["name"] for p in fast]
     high_names = [p["name"] for p in high]
     general_names = [p["name"] for p in general]
 
     pool = load_pool()
-    used = {(p.get("server"), int(p.get("port", 443)), (p.get("ws-opts") or {}).get("path") or p.get("path")) for p in high + general}
+    used = {(p.get("server"), int(p.get("port", 443)), (p.get("ws-opts") or {}).get("path") or p.get("path")) for p in fast + high + general}
     pool_nodes = []
     for p in pool:
         key = (p.get("server"), int(p.get("port", 443)), p.get("path"))
@@ -157,6 +176,8 @@ def main() -> int:
     pool_names = [p["name"] for p in pool_nodes]
 
     lines = [HEAD.rstrip("\n")]
+    for p in fast:
+        lines.extend(render_hy2(p))
     for p in high:
         lines.extend(render_ss(p) if p["type"] == "ss" else render_vless(p))
     for p in general:
@@ -169,7 +190,7 @@ def main() -> int:
     lines.append("  - name: 🚀 节点选择")
     lines.append("    type: select")
     lines.append("    proxies:")
-    high_group = bool(general_names or pool_names)
+    high_group = bool(fast_names or general_names or pool_names)
     broker_names = high_names
     if high_group:
         lines.append("      - 🏠 高环境")
@@ -192,6 +213,8 @@ def main() -> int:
         lines.append("    url: 'https://www.gstatic.com/generate_204'")
         lines.append("    interval: 300")
         lines.append("    proxies:")
+        for n in fast_names:
+            lines.append(f"      - {n}")
         # 固定美国 IP 只给券商用，避免把大流量站点也压到慢线路上
         pool_us = [n for n in pool_names if n.startswith("备用-US")]
         pool_other = [n for n in pool_names if not n.startswith("备用-US")]
@@ -236,7 +259,7 @@ def main() -> int:
     os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
     with open(dst, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
-    print(f"router.n1.yaml written: {dst}, high={len(high_names)}, general={len(general_names)}, pool={len(pool_names)}")
+    print(f"router.n1.yaml written: {dst}, fast={len(fast_names)}, high={len(high_names)}, general={len(general_names)}, pool={len(pool_names)}")
     return 0
 
 
