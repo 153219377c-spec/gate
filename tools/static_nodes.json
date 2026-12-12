@@ -164,5 +164,19 @@
    "udp": true,
    "note": "2026-12-12 到期，已从高环境摘除；续费后改回 high 即可"
   }
+ ],
+ "fast": [
+  {
+   "name": "美国-HY2-01",
+   "type": "hysteria2",
+   "server": "104.168.187.130",
+   "port": 443,
+   "password": "Hy2firstrade2026x",
+   "sni": "www.bing.com",
+   "up": "30 Mbps",
+   "down": "100 Mbps",
+   "skip-cert-verify": true,
+   "note": "RackNerd 洛杉矶 固定IP，Hysteria2；实测单线程 2.9MB/s，给 ChatGPT/X/TikTok"
+  }
  ]
 }
