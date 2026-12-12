@@ -20,12 +20,26 @@ POOL_FILE = os.path.join(SCRIPT_DIR, "us_pool.json")
 
 # 命中走 🏠 高环境组的域名（DOMAIN-SUFFIX），与线上 N1 现状保持一致
 HIGH_ENV_DOMAINS = [
-    "openai.com", "chatgpt.com", "oaiusercontent.com", "auth0.openai.com",
+    # OpenAI
+    "openai.com", "chatgpt.com", "chat.com", "oaiusercontent.com", "auth0.openai.com", "sora.com",
+    # Anthropic
+    "anthropic.com", "claude.ai", "claudeusercontent.com",
+    # Google AI
+    "gemini.google.com", "aistudio.google.com", "aisandbox.google.com",
+    "generativelanguage.googleapis.com", "bard.google.com", "makersuite.google.com",
+    # Microsoft Copilot
+    "copilot.microsoft.com", "copilot.cloud.microsoft",
+    # 其他 AI / 工具
+    "perplexity.ai", "poe.com", "midjourney.com", "character.ai", "meta.ai",
+    "x.ai", "grok.com", "grok.x.ai",
+    "elevenlabs.io", "suno.com", "runwayml.com", "replicate.com", "together.ai",
+    "groq.com", "openrouter.ai", "huggingface.co", "mistral.ai",
+    "cursor.com", "cursor.sh", "codeium.com", "windsurf.com", "v0.dev",
+    # 社交 / 视频
     "x.com", "twitter.com", "twimg.com", "t.co", "videodelivery.net",
     "tiktok.com", "tiktokcdn.com", "ttwstatic.com",
-    "x.ai", "grok.x.ai",
+    # 券商 / CDN
     "firstrade.com",
-    "gemini.google.com", "aisandbox.google.com",
     "cloudflare.com", "cloudflareinsights.com", "cloudflarestream.com", "cloudflarestatus.com",
 ]
 
