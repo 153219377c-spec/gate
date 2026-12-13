@@ -1,19 +1,24 @@
 {
  "empty_streak": 0,
  "last_alert_date": null,
- "last_check_date": "2026-12-12",
- "pool_size": 2,
- "last_nonempty_date": "2026-12-12",
+ "last_check_date": "2026-12-13",
+ "pool_size": 3,
+ "last_nonempty_date": "2026-12-13",
  "last_pool": [
   {
+   "name": "备用-US-01",
+   "src": "美国-住宅-01",
+   "lat": 1760
+  },
+  {
    "name": "备用-池-01",
-   "src": "格林纳达-住宅-01",
-   "lat": 1951
+   "src": "罗马尼亚-机房-01",
+   "lat": 3125
   },
   {
    "name": "备用-池-02",
-   "src": "日本-住宅-01",
-   "lat": 3163
+   "src": "韩国-住宅-01",
+   "lat": 3268
   }
  ]
 }
