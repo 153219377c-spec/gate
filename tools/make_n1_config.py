@@ -68,12 +68,16 @@ dns:
   proxy-server-nameserver:
     - 223.5.5.5
     - 119.29.29.29
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
   nameserver:
     - 223.5.5.5
     - 119.29.29.29
   fallback:
-    - 1.1.1.1
+    - https://dns.google/dns-query
     - 8.8.8.8
+    - 1.1.1.1
 sniffer:
   enable: true
   force-dns-mapping: true
@@ -264,6 +268,12 @@ def main() -> int:
 
     lines.append("")
     lines.append("rules:")
+    lines.append("  - DOMAIN-SUFFIX,local,DIRECT")
+    lines.append("  - DOMAIN-SUFFIX,lan,DIRECT")
+    lines.append("  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve")
+    lines.append("  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve")
+    lines.append("  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve")
+    lines.append("  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve")
     lines.append("  - GEOSITE,cn,DIRECT")
     lines.append("  - GEOIP,CN,DIRECT")
     if broker_names:
