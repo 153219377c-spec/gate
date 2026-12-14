@@ -142,6 +142,8 @@ def render_hy2(p):
         out.append(f'    up: "{p["up"]}"')
     if p.get("down"):
         out.append(f'    down: "{p["down"]}"')
+    if p.get("dialer-proxy"):
+        out.append(f"    dialer-proxy: {p['dialer-proxy']}")
     return out
 
 
