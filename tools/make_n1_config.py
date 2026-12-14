@@ -226,6 +226,10 @@ def main() -> int:
             lines.append(f"      - {n}")
         for n in fast_names:
             lines.append(f"      - {n}")
+        # 自建 IP 全挂时，用北美备用池保底能登录
+        for n in pool_names:
+            if n.startswith("备用-US"):
+                lines.append(f"      - {n}")
 
     if high_group:
         lines.append("  - name: 🏠 高环境")
