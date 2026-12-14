@@ -3,7 +3,7 @@
 
 与 make_router_config.py 的区别：
 - 只读仓库静态清单 tools/static_nodes.json，不拉订阅、不并入住宅池节点；
-- 分组口径固定为：🏠 高环境（high，固定 SS）/ 🌐 普通测速（general，CF 中转，url-test）；
+- 分组口径：🇺🇸 券商 / 🏠 高环境 均为 fallback（自建 SS 优先，HY2 兜底，再退备用池/CF 节点）；🌐 普通测速（general，CF 中转，url-test）；
 - 不含 secret / 代理认证等本地私有字段（这些由 OpenClash 面板 UCI 注入，不下发到公开产物）；
 - 头部端口为模板默认值，OpenClash 启动时按面板设置覆盖。
 
@@ -222,9 +222,9 @@ def main() -> int:
         lines.append("    url: 'https://www.gstatic.com/generate_204'")
         lines.append("    interval: 60")
         lines.append("    proxies:")
-        for n in fast_names:
-            lines.append(f"      - {n}")
         for n in broker_names:
+            lines.append(f"      - {n}")
+        for n in fast_names:
             lines.append(f"      - {n}")
 
     if high_group:
@@ -233,9 +233,11 @@ def main() -> int:
         lines.append("    url: 'https://www.gstatic.com/generate_204'")
         lines.append("    interval: 60")
         lines.append("    proxies:")
+        for n in broker_names:
+            lines.append(f"      - {n}")
         for n in fast_names:
             lines.append(f"      - {n}")
-        # 固定美国 IP 只给券商用，避免把大流量站点也压到慢线路上
+        # 自建节点不稳定时退到北美备用池、CF 中转节点
         pool_us = [n for n in pool_names if n.startswith("备用-US")]
         pool_other = [n for n in pool_names if not n.startswith("备用-US")]
         for n in pool_us:
