@@ -287,6 +287,8 @@ proxy-groups:
     proxies:
       - 美国-固定SS-02
       - 美国-HY2-01
+      - 备用-US-01
+      - 备用-US-02
   - name: 🏠 高环境
     type: fallback
     url: 'https://www.gstatic.com/generate_204'
