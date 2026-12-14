@@ -47,7 +47,7 @@ sniffer:
 proxies:
   - name: 美国-HY2-01
     type: hysteria2
-    server: 104.168.187.130
+    server: 104.168.187.170
     port: 443
     password: Hy2firstrade2026x
     sni: www.bing.com
@@ -56,7 +56,7 @@ proxies:
     down: "35 Mbps"
   - name: 美国-固定SS-02
     type: ss
-    server: 104.168.187.130
+    server: 104.168.187.170
     port: 8388
     cipher: aes-256-gcm
     password: mQ7vK2pR9sT4xW8z
