@@ -52,8 +52,8 @@ proxies:
     password: Hy2firstrade2026x
     sni: www.bing.com
     skip-cert-verify: true
-    up: "15 Mbps"
-    down: "35 Mbps"
+    up: "12 Mbps"
+    down: "25 Mbps"
   - name: 美国-固定SS-02
     type: ss
     server: 104.168.187.170
