@@ -23,12 +23,16 @@ dns:
   proxy-server-nameserver:
     - 223.5.5.5
     - 119.29.29.29
+  default-nameserver:
+    - 223.5.5.5
+    - 119.29.29.29
   nameserver:
     - 223.5.5.5
     - 119.29.29.29
   fallback:
-    - 1.1.1.1
+    - https://dns.google/dns-query
     - 8.8.8.8
+    - 1.1.1.1
 sniffer:
   enable: true
   force-dns-mapping: true
@@ -326,6 +330,12 @@ proxy-groups:
       - 普通-新加坡-03
 
 rules:
+  - DOMAIN-SUFFIX,local,DIRECT
+  - DOMAIN-SUFFIX,lan,DIRECT
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
   - GEOSITE,cn,DIRECT
   - GEOIP,CN,DIRECT
   - DOMAIN-SUFFIX,firstrade.com,🇺🇸 券商
