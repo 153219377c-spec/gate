@@ -216,8 +216,12 @@ def main() -> int:
 
     if broker_names:
         lines.append("  - name: 🇺🇸 券商")
-        lines.append("    type: select")
+        lines.append("    type: fallback")
+        lines.append("    url: 'https://www.gstatic.com/generate_204'")
+        lines.append("    interval: 60")
         lines.append("    proxies:")
+        for n in fast_names:
+            lines.append(f"      - {n}")
         for n in broker_names:
             lines.append(f"      - {n}")
 
