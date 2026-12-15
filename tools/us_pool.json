@@ -1,44 +1,30 @@
 [
  {
-  "name": "备用-US-01",
+  "name": "备用-池-01",
+  "type": "vless",
+  "server": "saas.sin.fan",
+  "port": 443,
+  "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
+  "sni": "edge.chengchunyang.ggff.net",
+  "host": "edge.chengchunyang.ggff.net",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClVSVwsDAg4GUB4JQlBbUkIDDFVDEAEWR1ZAWRpcAQEYGw==",
+  "fp": "chrome",
+  "skip-cert-verify": true,
+  "src_name": "韩国-住宅-01",
+  "latency_ms": 2682
+ },
+ {
+  "name": "备用-池-02",
   "type": "vless",
   "server": "www.mfyx.cn",
   "port": 443,
   "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
   "sni": "edge.chengchunyang.ggff.net",
   "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldUUAEGAQEAUR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQAbXh8=",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClJSXQwJBgEFVh4JQlBbUkIDDFVDEAEWR1ZAWRpcAQEYGw==",
   "fp": "chrome",
   "skip-cert-verify": true,
-  "src_name": "美国-住宅-01",
-  "latency_ms": 1973
- },
- {
-  "name": "备用-池-01",
-  "type": "vless",
-  "server": "china-unicom.cname.cloudflare.468123.xyz",
-  "port": 443,
-  "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
-  "sni": "edge.chengchunyang.ggff.net",
-  "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRAFTEBIVFlgfWUlSDFcRHFtQQRcBQEBYQFkWDQALH0U=",
-  "fp": "chrome",
-  "skip-cert-verify": true,
-  "src_name": "墨西哥-住宅-01",
-  "latency_ms": 2450
- },
- {
-  "name": "备用-池-02",
-  "type": "vless",
-  "server": "cdn.ctn32.us.kg",
-  "port": 443,
-  "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
-  "sni": "edge.chengchunyang.ggff.net",
-  "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClZWUwEDDgoAWh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQwbXh8=",
-  "fp": "chrome",
-  "skip-cert-verify": true,
-  "src_name": "日本-住宅-01",
-  "latency_ms": 2581
+  "src_name": "韩国-住宅-02",
+  "latency_ms": 2687
  }
 ]
