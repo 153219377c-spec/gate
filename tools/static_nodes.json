@@ -9,16 +9,6 @@
    "password": "mQ7vK2pR9sT4xW8z",
    "udp": true,
    "note": "RackNerd 洛杉矶 固定IP（AS36352 HostPapa），2026-12-12 起；Firstrade 登录页 200，出口稳定"
-  },
-  {
-   "name": "美国-固定SS-443",
-   "type": "ss",
-   "server": "104.168.187.170",
-   "port": 443,
-   "cipher": "aes-256-gcm",
-   "password": "mQ7vK2pR9sT4xW8z",
-   "udp": false,
-   "note": "RackNerd 洛杉矶 固定IP，SS 443/TCP 备用端口（tcp_only，2026-12-17 起，绕开 8388 端口 QoS）"
   }
  ],
  "general": [
@@ -181,13 +171,12 @@
    "type": "hysteria2",
    "server": "104.168.187.170",
    "port": 443,
-   "ports": "20000-30000",
    "password": "Hy2firstrade2026x",
    "sni": "www.bing.com",
    "up": "12 Mbps",
    "down": "25 Mbps",
    "skip-cert-verify": true,
-   "note": "RackNerd 洛杉矶 固定IP，Hysteria2；实测单线程 2.9MB/s，给 ChatGPT/X/TikTok；2026-12-17 起开端口跳跃 20000-30000/udp"
+   "note": "RackNerd 洛杉矶 固定IP，Hysteria2；实测单线程 2.9MB/s，给 ChatGPT/X/TikTok"
   }
  ]
 }
