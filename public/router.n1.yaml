@@ -52,6 +52,7 @@ proxies:
     password: Hy2firstrade2026x
     sni: www.bing.com
     skip-cert-verify: true
+    ports: 20000-30000
     up: "12 Mbps"
     down: "25 Mbps"
   - name: 美国-固定SS-02
@@ -61,6 +62,13 @@ proxies:
     cipher: aes-256-gcm
     password: mQ7vK2pR9sT4xW8z
     udp: true
+  - name: 美国-固定SS-443
+    type: ss
+    server: 104.168.187.170
+    port: 443
+    cipher: aes-256-gcm
+    password: mQ7vK2pR9sT4xW8z
+    udp: false
   - name: 普通-韩国-01
     type: vless
     server: 123.111.169.70
@@ -256,6 +264,7 @@ proxy-groups:
     interval: 60
     proxies:
       - 美国-固定SS-02
+      - 美国-固定SS-443
       - 美国-HY2-01
   - name: 🏠 高环境
     type: fallback
@@ -263,6 +272,7 @@ proxy-groups:
     interval: 60
     proxies:
       - 美国-固定SS-02
+      - 美国-固定SS-443
       - 美国-HY2-01
       - 普通-美国-01
       - 普通-日本-01
