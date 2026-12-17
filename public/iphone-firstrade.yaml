@@ -1,97 +1,62 @@
-# iPhone 美国节点订阅（Firstrade / 美国第一证券专用）
-# 生成：2026-11-30
+# Firstrade 手机（iPhone）专用配置 —— 2026-12-17
+# 用途：出门用蜂窝数据时，只让 firstrade 走美国固定 IP（104.168.187.170），其余流量全部直连
+# 券商组自动回退：SS 8388 -> SS 443/TCP -> HY2 443/UDP（端口跳跃 20000-30000）
+# 导入：iPhone 上的 Clash 类 App → 配置 → 从「文件」/ 微信里选这个 yaml 导入
+# 注意：本文件含节点密码，勿外传；用完不要发到群里
+
 mixed-port: 7890
 allow-lan: false
 mode: rule
 log-level: info
 ipv6: false
-unified-delay: true
-tcp-concurrent: true
-global-client-fingerprint: chrome
 
 dns:
   enable: true
   ipv6: false
-  enhanced-mode: fake-ip
-  fake-ip-range: 198.18.0.1/16
+  enhanced-mode: redir-host
   nameserver:
-    - https://1.1.1.1/dns-query
-    - https://8.8.8.8/dns-query
-  fallback:
-    - https://8.8.4.4/dns-query
-    - https://208.67.222.222/dns-query
+    - 223.5.5.5
+    - 119.29.29.29
 
 proxies:
-  - name: 美国-住宅-01
-    type: vless
-    server: best.hzample.kdns.fr
-    port: 443
-    uuid: b0f25555-b072-4792-8f88-fb6dafe91697
+  - name: "美国-SS-8388"
+    type: ss
+    server: 104.168.187.170
+    port: 8388
+    cipher: aes-256-gcm
+    password: mQ7vK2pR9sT4xW8z
     udp: true
-    tls: true
-    skip-cert-verify: true
-    servername: edge.chengchunyang.ggff.net
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClRQXQsCAgEEUR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ8cXh8=
-      headers:
-        Host: edge.chengchunyang.ggff.net
-
-  - name: 美国-住宅-02
-    type: vless
-    server: ctsg.cfyx.aliyun.20237737.xyz
+  - name: "美国-SS-443"
+    type: ss
+    server: 104.168.187.170
     port: 443
-    uuid: b0f25555-b072-4792-8f88-fb6dafe91697
-    udp: true
-    tls: true
-    skip-cert-verify: true
-    servername: edge.chengchunyang.ggff.net
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClBXUA4DAAwAUh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ0VVR8=
-      headers:
-        Host: edge.chengchunyang.ggff.net
-
-  - name: 普通-美国-01
-    type: vless
-    server: 192.6.161.16
+    cipher: aes-256-gcm
+    password: mQ7vK2pR9sT4xW8z
+    udp: false
+  - name: "美国-HY2-跳跃"
+    type: hysteria2
+    server: 104.168.187.170
     port: 443
-    uuid: b0f25555-b072-4792-8f88-fb6dafe91697
-    udp: true
-    tls: true
+    ports: 20000-30000
+    password: Hy2firstrade2026x
+    sni: www.bing.com
     skip-cert-verify: true
-    servername: edge.chengchunyang.ggff.net
-    client-fingerprint: chrome
-    network: ws
-    ws-opts:
-      path: /
-      headers:
-        Host: edge.chengchunyang.ggff.net
+    up: "12 Mbps"
+    down: "25 Mbps"
 
 proxy-groups:
-  - name: 🇺🇸 美国节点
-    type: select
+  - name: "券商"
+    type: fallback
+    url: "https://www.gstatic.com/generate_204"
+    interval: 60
     proxies:
-      - 美国-住宅-01
-      - 美国-住宅-02
-      - 普通-美国-01
-      - DIRECT
-
-  - name: ⚡ 自动测速
-    type: url-test
-    url: https://cp.cloudflare.com/generate_204
-    interval: 300
-    tolerance: 50
-    proxies:
-      - 美国-住宅-01
-      - 美国-住宅-02
-      - 普通-美国-01
+      - "美国-SS-8388"
+      - "美国-SS-443"
+      - "美国-HY2-跳跃"
 
 rules:
-  - GEOSITE,cn,DIRECT
-  - GEOIP,CN,DIRECT
-  - DOMAIN-SUFFIX,firstrade.com,🇺🇸 美国节点
-  - DOMAIN-KEYWORD,firstrade,🇺🇸 美国节点
-  - MATCH,🇺🇸 美国节点
+  - DOMAIN-SUFFIX,firstrade.com,券商
+  - DOMAIN-SUFFIX,firstrade.net,券商
+  - DOMAIN-SUFFIX,firstrade.info,券商
+  - DOMAIN-KEYWORD,firstrade,券商
+  - MATCH,DIRECT
