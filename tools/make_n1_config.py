@@ -173,6 +173,7 @@ def main() -> int:
     high = list(data.get("high", []))
     general = list(data.get("general", []))
     broker_extra = list(data.get("broker", []))
+    broker_refs = list(data.get("broker_refs", []))
     if not fast and not high and not general and not broker_extra:
         print("static_nodes.json 无节点，放弃生成", file=sys.stderr)
         return 1
@@ -192,6 +193,11 @@ def main() -> int:
         used.add(key)
         pool_nodes.append(p)
     pool_names = [p["name"] for p in pool_nodes]
+    known_names = set(general_names) | set(high_names) | set(fast_names) | set(broker_extra_names) | set(pool_names)
+    broker_ref_names = []
+    for n in broker_refs:
+        if n in known_names and n not in broker_ref_names:
+            broker_ref_names.append(n)
 
     lines = [HEAD.rstrip("\n")]
     for p in broker_extra:
@@ -219,25 +225,24 @@ def main() -> int:
     broker_names = high_names
     if high_group:
         lines.append("      - 🏠 高环境")
-    if broker_names or broker_extra_names:
+    if broker_names or broker_extra_names or broker_ref_names:
         lines.append("      - 🇺🇸 券商")
     if general_names:
         lines.append("      - 🌐 普通测速")
     lines.append("      - DIRECT")
 
-    if broker_names or broker_extra_names:
+    if broker_names or broker_extra_names or broker_ref_names:
         lines.append("  - name: 🇺🇸 券商")
         lines.append("    type: fallback")
         lines.append("    url: 'https://www.gstatic.com/generate_204'")
         lines.append("    interval: 60")
         lines.append("    proxies:")
-        # 2026-12-17：截图韩国节点（经 CF 韩国出口）优先用于 Firstrade 登录，RackNerd SS/HY2 仅作兜底
-        for n in broker_extra_names:
-            lines.append(f"      - {n}")
-        for n in broker_names:
-            lines.append(f"      - {n}")
-        for n in fast_names:
-            lines.append(f"      - {n}")
+        # 2026-12-17 实测：韩国节点优先；普通-美国-01 等 CF 节点实测能开 Firstrade；RackNerd SS/HY2 最末兜底
+        seen = set()
+        for n in broker_extra_names + broker_ref_names + broker_names + fast_names:
+            if n not in seen:
+                seen.add(n)
+                lines.append(f"      - {n}")
 
     if high_group:
         lines.append("  - name: 🏠 高环境")
