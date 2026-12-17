@@ -101,7 +101,7 @@ def render_ss(p):
         f"    port: {p['port']}",
         f"    cipher: {p.get('cipher', 'aes-256-gcm')}",
         f"    password: {p['password']}",
-        "    udp: true",
+        f"    udp: {str(p.get('udp', True)).lower()}",
     ]
 
 
@@ -138,6 +138,8 @@ def render_hy2(p):
         f"    sni: {p.get('sni', '')}",
         "    skip-cert-verify: true",
     ]
+    if p.get("ports"):
+        out.append(f"    ports: {p['ports']}")
     if p.get("up"):
         out.append(f'    up: "{p["up"]}"')
     if p.get("down"):
