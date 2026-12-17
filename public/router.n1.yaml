@@ -52,7 +52,6 @@ proxies:
     password: Hy2firstrade2026x
     sni: www.bing.com
     skip-cert-verify: true
-    ports: 20000-30000
     up: "12 Mbps"
     down: "25 Mbps"
   - name: 美国-固定SS-02
@@ -62,13 +61,6 @@ proxies:
     cipher: aes-256-gcm
     password: mQ7vK2pR9sT4xW8z
     udp: true
-  - name: 美国-固定SS-443
-    type: ss
-    server: 104.168.187.170
-    port: 443
-    cipher: aes-256-gcm
-    password: mQ7vK2pR9sT4xW8z
-    udp: false
   - name: 普通-韩国-01
     type: vless
     server: 123.111.169.70
@@ -219,9 +211,9 @@ proxies:
       path: /
       headers:
         Host: edge.chengchunyang.ggff.net
-  - name: 备用-池-01
+  - name: 备用-US-01
     type: vless
-    server: hk.cf.3666888.xyz
+    server: cf.nyanya.moe
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -231,12 +223,42 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClJfXQ4CAA0PVh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ8fVR8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClBQUQ8IBQkOUB4JQlBbUkIDDFVDEAEWR1ZAWRpcCQsbVR8=
+      headers:
+        Host: edge.chengchunyang.ggff.net
+  - name: 备用-US-02
+    type: vless
+    server: cf.877774.xyz
+    port: 443
+    uuid: b0f25555-b072-4792-8f88-fb6dafe91697
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    servername: edge.chengchunyang.ggff.net
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldTVgkJDgwDVR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQsaVR8=
+      headers:
+        Host: edge.chengchunyang.ggff.net
+  - name: 备用-池-01
+    type: vless
+    server: best.hzample.kdns.fr
+    port: 443
+    uuid: b0f25555-b072-4792-8f88-fb6dafe91697
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    servername: edge.chengchunyang.ggff.net
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBJDBg0PBhRHRlcaUwNVHFpFUFtKFR5ZV1kWGxtCQkoSGgIZUlFL
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-02
     type: vless
-    server: china-unicom.cname.cloudflare.468123.xyz
+    server: ctsg.cfyx.aliyun.20237737.xyz
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -246,7 +268,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClhWUAwDAg8GUB4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ8cUR8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBJDBg0PBhRHRlcaUwBTHFpFUFtKFR5ZV1kWGxtCQkoSGgIZUlFL
       headers:
         Host: edge.chengchunyang.ggff.net
 
@@ -264,7 +286,6 @@ proxy-groups:
     interval: 60
     proxies:
       - 美国-固定SS-02
-      - 美国-固定SS-443
       - 美国-HY2-01
   - name: 🏠 高环境
     type: fallback
@@ -272,8 +293,9 @@ proxy-groups:
     interval: 60
     proxies:
       - 美国-固定SS-02
-      - 美国-固定SS-443
       - 美国-HY2-01
+      - 备用-US-01
+      - 备用-US-02
       - 普通-美国-01
       - 普通-日本-01
       - 普通-新加坡-01
