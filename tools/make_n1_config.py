@@ -101,7 +101,7 @@ def render_ss(p):
         f"    port: {p['port']}",
         f"    cipher: {p.get('cipher', 'aes-256-gcm')}",
         f"    password: {p['password']}",
-        f"    udp: {str(p.get('udp', True)).lower()}",
+        "    udp: true",
     ]
 
 
@@ -138,8 +138,6 @@ def render_hy2(p):
         f"    sni: {p.get('sni', '')}",
         "    skip-cert-verify: true",
     ]
-    if p.get("ports"):
-        out.append(f"    ports: {p['ports']}")
     if p.get("up"):
         out.append(f'    up: "{p["up"]}"')
     if p.get("down"):
@@ -228,10 +226,7 @@ def main() -> int:
             lines.append(f"      - {n}")
         for n in fast_names:
             lines.append(f"      - {n}")
-        # 自建 IP 全挂时，用北美备用池保底能登录
-        for n in pool_names:
-            if n.startswith("备用-US"):
-                lines.append(f"      - {n}")
+        # 券商固定出口：只用同一台自建 VPS 的 SS+HY2，绝不自动切到其它 IP
 
     if high_group:
         lines.append("  - name: 🏠 高环境")
