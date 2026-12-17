@@ -178,5 +178,21 @@
    "skip-cert-verify": true,
    "note": "RackNerd 洛杉矶 固定IP，Hysteria2；实测单线程 2.9MB/s，给 ChatGPT/X/TikTok"
   }
+ ],
+ "broker": [
+  {
+   "name": "韩国-券商-01",
+   "type": "vless",
+   "server": "141.164.34.193",
+   "port": 443,
+   "uuid": "040625cf-46da-4c4a-9de4-040f60a972fb",
+   "sni": "20261102-91v.pages.dev",
+   "host": "20261102-91v.pages.dev",
+   "path": "/",
+   "fp": "chrome",
+   "udp": true,
+   "skip-cert-verify": true,
+   "note": "2026-12-17 保存：截图韩国 ICN 节点，CF 出口 104.28.x（会飘但在韩国），实测 Firstrade 1.3-1.7s 可打开；原订阅来源 192.168.31.199；ECH 在 N1 解析失败已关闭"
+  }
  ]
 }
