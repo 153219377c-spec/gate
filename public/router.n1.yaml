@@ -238,7 +238,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClBfVgsEBgkHUB4JQlBbUkIDDFVDEAEWR1ZAWRpcDAweGw==
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClhfVgEIAgsHUx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4YVx8=
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-02
@@ -253,7 +253,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldTXAkEAA0DUh4JQlBbUkIDDFVDEAEWR1ZAWRpcDAweGw==
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCllVUQoIBwgGWx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQEcUR8=
       headers:
         Host: edge.chengchunyang.ggff.net
 

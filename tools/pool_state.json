@@ -1,19 +1,19 @@
 {
  "empty_streak": 0,
  "last_alert_date": null,
- "last_check_date": "2026-12-17",
+ "last_check_date": "2026-12-18",
  "pool_size": 2,
- "last_nonempty_date": "2026-12-17",
+ "last_nonempty_date": "2026-12-18",
  "last_pool": [
   {
    "name": "备用-池-01",
-   "src": "克罗地亚-机房-01",
-   "lat": 2250
+   "src": "日本-住宅-01",
+   "lat": 2443
   },
   {
    "name": "备用-池-02",
-   "src": "克罗地亚-机房-02",
-   "lat": 2259
+   "src": "日本-住宅-02",
+   "lat": 2461
   }
  ]
 }
