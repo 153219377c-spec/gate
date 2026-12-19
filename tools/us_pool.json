@@ -2,29 +2,29 @@
  {
   "name": "备用-池-01",
   "type": "vless",
-  "server": "p.etime.vip",
+  "server": "best.hzample.kdns.fr",
   "port": 443,
   "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
   "sni": "edge.chengchunyang.ggff.net",
   "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClhfVgEIAgsHUx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4YVx8=",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRA1GAQ8BEhdeRlxZBUdIXFBBFxkPEl9FRg8OAw0BUA==",
   "fp": "chrome",
   "skip-cert-verify": true,
-  "src_name": "日本-住宅-01",
-  "latency_ms": 2443
+  "src_name": "罗马尼亚-机房-01",
+  "latency_ms": 1851
  },
  {
   "name": "备用-池-02",
   "type": "vless",
-  "server": "cmcc.vvvv.ee",
+  "server": "saas.sin.fan",
   "port": 443,
   "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
   "sni": "edge.chengchunyang.ggff.net",
   "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCllVUQoIBwgGWx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQEcUR8=",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClNTXAECDw8EUx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4fUh8=",
   "fp": "chrome",
   "skip-cert-verify": true,
-  "src_name": "日本-住宅-02",
-  "latency_ms": 2461
+  "src_name": "日本-住宅-01",
+  "latency_ms": 2266
  }
 ]
