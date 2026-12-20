@@ -226,9 +226,9 @@ proxies:
       path: /
       headers:
         Host: edge.chengchunyang.ggff.net
-  - name: 备用-池-01
+  - name: 备用-CA-01
     type: vless
-    server: best.hzample.kdns.fr
+    server: www.mfyx.cn
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -238,12 +238,27 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRA1GAQ8BEhdeRlxZBUdIXFBBFxkPEl9FRg8OAw0BUA==
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClNXVw8EDw8GWh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQsaUx8=
+      headers:
+        Host: edge.chengchunyang.ggff.net
+  - name: 备用-池-01
+    type: vless
+    server: ctsg.cfyx.aliyun.20237737.xyz
+    port: 443
+    uuid: b0f25555-b072-4792-8f88-fb6dafe91697
+    udp: true
+    tls: true
+    skip-cert-verify: true
+    servername: edge.chengchunyang.ggff.net
+    client-fingerprint: chrome
+    network: ws
+    ws-opts:
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClNVVwEEDwkPVh4JQlBbUkIDDFVDEAEWR1ZAWRpcDAweGw==
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-02
     type: vless
-    server: saas.sin.fan
+    server: china-unicom.cname.cloudflare.468123.xyz
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -253,7 +268,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClNTXAECDw8EUx4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4fUh8=
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldSXQwJBwwCVR4JQlBbUkIDDFVDEAEWR1ZAWRpcDAweGw==
       headers:
         Host: edge.chengchunyang.ggff.net
 
@@ -294,6 +309,7 @@ proxy-groups:
       - 普通-韩国-02
       - 普通-韩国-03
       - 普通-新加坡-03
+      - 备用-CA-01
       - 备用-池-01
       - 备用-池-02
   - name: 🌐 普通测速
