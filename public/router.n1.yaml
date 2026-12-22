@@ -228,7 +228,7 @@ proxies:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-CA-01
     type: vless
-    server: www.mfyx.cn
+    server: cdn.aneko.ink
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -243,7 +243,7 @@ proxies:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-01
     type: vless
-    server: ctsg.cfyx.aliyun.20237737.xyz
+    server: saas.sin.fan
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -253,12 +253,12 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClNVVwEEDwkPVh4JQlBbUkIDDFVDEAEWR1ZAWRpcDAweGw==
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClhTVgAHBgsFVh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQofVR8=
       headers:
         Host: edge.chengchunyang.ggff.net
   - name: 备用-池-02
     type: vless
-    server: china-unicom.cname.cloudflare.468123.xyz
+    server: www.mfyx.cn
     port: 443
     uuid: b0f25555-b072-4792-8f88-fb6dafe91697
     udp: true
@@ -268,7 +268,7 @@ proxies:
     client-fingerprint: chrome
     network: ws
     ws-opts:
-      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldSXQwJBwwCVR4JQlBbUkIDDFVDEAEWR1ZAWRpcDAweGw==
+      path: /video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClBeVw8DBwsCVB4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ0cUR8=
       headers:
         Host: edge.chengchunyang.ggff.net
 
