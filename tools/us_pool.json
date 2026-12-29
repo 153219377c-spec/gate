@@ -7,11 +7,11 @@
   "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
   "sni": "edge.chengchunyang.ggff.net",
   "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClVRVgoJDg4AWh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQAVXx8=",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldfVwEFBgsEVR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQwdVB8=",
   "fp": "chrome",
   "skip-cert-verify": true,
   "src_name": "日本-住宅-01",
-  "latency_ms": 3081
+  "latency_ms": 3198
  },
  {
   "name": "备用-池-02",
@@ -21,10 +21,10 @@
   "uuid": "b0f25555-b072-4792-8f88-fb6dafe91697",
   "sni": "edge.chengchunyang.ggff.net",
   "host": "edge.chengchunyang.ggff.net",
-  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGCldfXAEJAgkAUR4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ0YUB8=",
+  "path": "/video/GRISS0VQFw8PEUNDQg8YFUxBSEoIWVVIRFgUEhEIRxUTRlhEEUcJQFEXDxdbEl4VHg9cWEpGQ1kLXRoXRBRGClZXVA8GAg4PUh4JQlBbUkIDDFVDEAEWR1ZAWRpcCQ4dVR8=",
   "fp": "chrome",
   "skip-cert-verify": true,
   "src_name": "日本-住宅-02",
-  "latency_ms": 3184
+  "latency_ms": 3208
  }
 ]
